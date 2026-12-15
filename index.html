@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Title Adora · C304</title>
+<meta name="description" content="Мобильный мини-апп для продажи квартиры C304 в комплексе Title Adora на Раваи, Пхукет. Покупатель листает фото, планировку и вращает 3D-схему комплекса с отмеченным юнитом, нажимает на точки планировки, смотрит зоны лагуны‑бассейна, считает пример рассрочки и долгосрочной аренды, читает ответы на вопросы и оставляет заявку на приватный показ. Строгий стиль агентства недвижимости: белый фон, чёрная шапка, Montserrat, кремово-золотые кнопки.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(fonts/montserrat-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(fonts/montserrat-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+20AC,U+20BD,U+0E3F,U+2190-2193}
+@font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(fonts/montserrat-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(fonts/montserrat-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+20AC,U+20BD,U+0E3F,U+2190-2193}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(fonts/montserrat-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(fonts/montserrat-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+20AC,U+20BD,U+0E3F,U+2190-2193}
+@font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(fonts/montserrat-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+20AC,U+20BD,U+0E3F,U+2190-2193}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--soft:light-dark(#f5f5f3,#1b1b1b);--ink:light-dark(#262626,#f2f0ea);--txt:light-dark(#2f2f2f,#dcd9d1);--mute:light-dark(#7a7a7a,#9a978f);--line:light-dark(#e4e4e0,#2c2c2c);--gold:#f3e2ac;--on:light-dark(#171717,#f3e2ac);--onink:light-dark(#f3e2ac,#171717);--goldd:light-dark(#a8873c,#d9bd6e);--blk:#171717}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+html{scroll-padding-top:66px;scroll-behavior:smooth}
+.w{max-width:600px;margin:0 auto}
+section{padding:44px 18px 0}
+h1,h2{color:var(--ink);font-weight:700;margin:0}
+h2{font-size:28px;line-height:1.15;margin-bottom:16px}
+.eye{font-size:13px;font-weight:600;color:var(--goldd);margin-bottom:8px}
+p{margin:0 0 12px}.mute{color:var(--mute)}.small{font-size:13px}
+button,input{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:0;border-radius:10px;background:var(--gold);color:#171717;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+.btn::after{content:"→"}
+.btn.out{background:transparent;color:var(--gold);border:1px solid var(--gold)}.btn.out::after{content:none}
+.btn.full{width:100%}
+:focus-visible{outline:2px solid var(--goldd);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blk);color:#fff}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;min-height:64px}
+.brand{line-height:1.1}.brand b{display:block;font-size:18px;letter-spacing:.01em}.brand span{font-size:12px;color:#bdb6a2}
+.top .btn{min-height:44px;font-size:13px;padding:0 14px}
+.crumb{font-size:13px;color:var(--mute);padding:14px 18px 0}.crumb span{color:var(--goldd)}
+.hero{padding-top:22px}
+.hero h1{font-size:38px;line-height:1.08;margin-bottom:14px}
+.lead{font-size:18px;color:var(--ink);margin-bottom:10px}
+.pic{border-radius:14px;overflow:hidden;margin-top:22px;position:relative}
+.pic img{aspect-ratio:5/4;object-fit:cover;object-position:40% 35%}
+.badge{position:absolute;left:12px;bottom:12px;background:rgba(23,23,23,.82);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:22px 0 16px}
+.price b{font-size:32px;color:var(--ink);line-height:1}
+.price span{font-size:14px;color:var(--mute)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}.ctas .btn{flex:1 1 150px;padding:0 12px;white-space:nowrap;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}.btn.ghost::after{content:"↻"}
+.hl{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hl button{min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}
+.hl button::before{content:"✦ ";color:var(--goldd)}
+.btn{transition:transform .15s,box-shadow .2s}.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{box-shadow:0 8px 22px rgba(168,135,60,.28)}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+</style>
+<header class="top"><div class="w"><div class="brand"><b>Title Adora</b><span>Раваи · Пхукет</span></div><a class="btn out" href="#lead">▸ Консультация</a></div></header>
+<div class="w crumb">Пхукет / Раваи / <span>Юнит C304</span></div>
+<section class="w hero">
+  <div class="eye">Приватный показ · Юнит C304</div>
+  <h1>Квартира с видом на лагуну в Title Adora</h1>
+  <p class="lead">43 м² с двумя балконами в пяти минутах от моря.</p>
+  <p class="mute">Третий этаж, окна на лагуну‑бассейн длиной во весь двор, пляж в 400 метрах. Подходит для жизни и для долгосрочной аренды.</p>
+  <div class="price"><b>5 375 000 ฿</b><span>≈ 158 200 $ · 13 016 000 ₽</span></div>
+  <div class="ctas"><a class="btn" href="#lead" data-want="Приватный показ">Приватный показ</a><a class="btn ghost" href="#loc">Смотреть в 3D</a></div>
+  <div class="hl"><button type="button" data-go="plan">2 балкона</button><button type="button" data-go="lagoon">Окна на лагуну</button><button type="button" data-go="rawai">400 м до пляжа</button><button type="button" data-go="rent">Доход от аренды</button></div>
+  <div class="pic" id="heroPic" role="button" tabindex="0" aria-label="Открыть фото"><img src="img/hero.webp" alt="Фасад комплекса Title Adora на закате"><span class="badge">Раваи, юг Пхукета</span></div>
+</section>
+
+<style>
+.band{background:var(--soft);margin-top:44px;padding:36px 18px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+.facts div{border-top:1px solid var(--line);padding-top:12px}
+.facts b{display:block;font-size:26px;color:var(--ink);line-height:1.1}
+.facts span{font-size:14px;color:var(--mute)}
+</style>
+<style>
+.tabs{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:28px}
+.tabs .w{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}.tabs .w::-webkit-scrollbar{display:none}
+.tabs a{flex:none;min-height:38px;display:flex;align-items:center;padding:0 14px;border-radius:99px;font-size:14px;font-weight:600;color:var(--mute);text-decoration:none;border:1px solid transparent}
+.tabs a.on{background:var(--on);color:var(--onink)}
+</style>
+<nav class="tabs" aria-label="Разделы"><div class="w" id="tabs"><a href="#facts">О квартире</a><a href="#photos">Фото</a><a href="#plan">Планировка</a><a href="#loc">3D</a><a href="#lagoon">Лагуна</a><a href="#rent">Доход</a><a href="#calc">Цена</a><a href="#faq">Вопросы</a><a href="#lead">Заявка</a></div></nav>
+<div class="band" id="facts" style="margin-top:0"><div class="w">
+  <div class="eye">Параметры</div>
+  <h2>Коротко о квартире</h2>
+  <div class="facts">
+    <div><b>43 м²</b><span>общая площадь</span></div>
+    <div><b>3 этаж</b><span>корпус C, юнит 304</span></div>
+    <div><b>400 м</b><span>до пляжа</span></div>
+    <div><b>125 000 ฿</b><span>цена за м²</span></div>
+    <div><b>1 + гостиная</b><span>спальня и кухня‑гостиная</span></div>
+    <div><b>2 балкона</b><span>из спальни и гостиной</span></div>
+  </div>
+  <p class="small mute" style="margin:20px 0 0">Застройщик — Rhom Bho Property PLC, бренд The Title. В комплексе 8 четырёхэтажных корпусов, клубный корпус и 210 квартир.</p>
+</div></div>
+
+<style>
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 86%;margin:0;scroll-snap-align:center}
+.gal img{aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--soft)}
+.gal figcaption{font-size:14px;font-weight:600;color:var(--ink);padding-top:10px}
+.gnav{display:flex;gap:8px;justify-content:flex-end;padding:10px 18px 0}
+.dots{flex:1;display:flex;gap:6px;align-items:center}.dots i{width:7px;height:7px;border-radius:9px;background:var(--line);transition:width .25s}.dots i.on{width:22px;background:var(--goldd)}
+.gal img{cursor:zoom-in}
+.nav{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+</style>
+<section class="w" id="photos" style="padding-inline:0">
+  <div style="padding:0 18px"><div class="eye">Фото · нажмите, чтобы открыть</div><h2>Как здесь живётся</h2></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Фотогалерея">
+    <figure><img src="img/interior.webp" alt="Гостиная с кухней" loading="lazy"><figcaption>Интерьер: гостиная и кухня</figcaption></figure>
+    <figure><img src="img/pool.webp" alt="Детская водная зона" loading="lazy"><figcaption>Бассейны и детская водная зона</figcaption></figure>
+    <figure><img src="img/wide.webp" alt="Въездная площадь с фонтаном" loading="lazy"><figcaption>Въездная площадь с фонтаном</figcaption></figure>
+    <figure><img src="img/rawai.webp" alt="Лодки у берега на Раваи" loading="lazy"><figcaption>Берег Раваи в 400 м</figcaption></figure>
+  </div>
+  <div class="gnav"><div class="dots" id="dots"></div><button class="nav" id="gp" aria-label="Назад">←</button><button class="nav" id="gn" aria-label="Вперёд">→</button></div>
+</section>
+
+<style>
+.plan{background:var(--soft);border-radius:14px;overflow:hidden}
+.rooms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;margin-top:6px}
+.rooms div{border-top:1px solid var(--line);padding:12px 0;font-size:14px;color:var(--mute)}
+.rooms b{display:block;font-size:15px;color:var(--ink)}
+</style>
+<style>
+.plan{position:relative}
+.hs{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #fff;background:#171717;color:var(--gold);font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 0 0 0 rgba(217,183,95,.7);animation:pl 2.2s infinite}
+.hs.on{background:var(--gold);color:#171717}
+@keyframes pl{70%{box-shadow:0 0 0 12px rgba(217,183,95,0)}100%{box-shadow:0 0 0 0 rgba(217,183,95,0)}}
+.room{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;min-height:84px}
+.room b{display:block;color:var(--ink);font-size:16px}.room span{font-size:14px;color:var(--mute)}
+.room .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#171717;display:grid;place-items:center;font-weight:700}
+</style>
+<section class="w" id="plan">
+  <div class="eye">Планировка · нажимайте на точки</div>
+  <h2>Всё продумано на 43 м²</h2>
+  <div class="plan" id="planBox"><img src="img/plan.webp" alt="Планировка квартиры C304" loading="lazy"></div>
+  <div class="room" aria-live="polite"><div class="n" id="rn">1</div><div><b id="rt"></b><span id="rd"></span></div></div>
+</section>
+
+<style>
+.m3{position:relative;height:440px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,light-dark(#eef0ee,#1d1f1e) 0%,light-dark(#f7f6f1,#151615) 100%);touch-action:pan-y}
+.m3.live{cursor:grab}
+.m3go{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);min-height:44px;padding:0 16px;border-radius:99px;border:0;background:#171717;color:var(--gold);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.m3.live .m3go{display:none}
+.m3 canvas{display:block;width:100%;height:100%}
+.fb{position:absolute;inset:0;display:none;align-items:center;background:var(--soft)}
+.lb{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+.lb.k{width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#171717;color:var(--gold);font-weight:700;font-size:13px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.lb.u{background:#171717;color:#fff;font-weight:700;font-size:14px;padding:8px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.25);border:1px solid var(--gold)}
+.lb.u small{display:block;font-weight:500;font-size:12px;color:var(--gold)}
+.lb.u::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#171717}
+.m3bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.m3bar button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.m3bar button.on{background:var(--gold);border-color:var(--gold);color:#171717}
+</style>
+<section class="w" id="loc">
+  <div class="eye">Расположение · 3D</div>
+  <h2>Где квартира в комплексе</h2>
+  <div class="m3" id="m3" aria-label="3D-схема комплекса, юнит C304 отмечен">
+    <button type="button" class="m3go" id="m3go">↻ Нажмите, чтобы вращать</button>
+    <div class="fb" id="m3fb"><img src="img/master.webp" alt="Мастер-план комплекса с отмеченным юнитом C304"></div>
+  </div>
+  <div class="m3bar"><button type="button" class="on" id="m3u">Юнит C304</button><button type="button" id="m3a">Весь комплекс</button><button type="button" id="m3r">Вращение</button></div>
+  <p class="small mute" style="margin-top:12px">Нажмите на схему, чтобы вращать её пальцем и приближать. Корпус C стоит в центре, окна C304 смотрят на лагуну‑бассейн. Схема упрощённая, нарисована по мастер‑плану застройщика.</p>
+</section>
+
+<style>
+.lg{position:relative;border-radius:14px;overflow:hidden;color:#fff;cursor:zoom-in}
+.lg img{aspect-ratio:4/3;object-fit:cover}
+.lg span{position:absolute;left:12px;bottom:12px;background:rgba(23,23,23,.82);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.nums div{background:var(--on);color:var(--onink);border-radius:12px;padding:14px 10px;overflow-wrap:anywhere}
+.nums b{display:block;font-size:24px;line-height:1.1}.nums span{font-size:12px;opacity:.85}
+.zs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.zs::-webkit-scrollbar{display:none}
+.zs button{flex:none;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.zs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#171717}
+.zd{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;min-height:120px}
+.zd b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}.zd span{color:var(--mute);font-size:15px}
+</style>
+<section class="w" id="lagoon">
+  <div class="eye">Лагуна · под окнами C304</div>
+  <h2>Двор, в котором вместо парковки — вода</h2>
+  <p class="mute">Лагунный бассейн тянется по всей длине двора между двумя рядами корпусов. Именно на него выходят окна и балконы C304.</p>
+  <div class="lg" id="lgPic" role="button" tabindex="0" aria-label="Открыть фото"><img src="img/pool.webp" alt="Лагуна и детская водная зона" loading="lazy"><span>Визуализация застройщика</span></div>
+  <div class="nums"><div><b>50 м</b><span>бассейн для плавания</span></div><div><b>27</b><span>объектов для жизни</span></div><div><b>450 м</b><span>трек для бега</span></div></div>
+  <div class="zs" id="zs" role="group" aria-label="Зоны лагуны"></div>
+  <div class="zd" aria-live="polite"><b id="zt"></b><span id="zx"></span></div>
+  <p class="small mute" style="margin-top:12px">По описаниям застройщика и агентств. Комплекс строится, состав зон может измениться — актуальный список подтвердит менеджер.</p>
+</section>
+
+<style>
+.list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;padding:0;margin:0;list-style:none}
+.list li{border-top:1px solid var(--line);padding:14px 0;font-weight:600;font-size:15px;color:var(--ink)}
+.list svg{display:block;width:26px;height:26px;color:var(--goldd);margin-bottom:8px}
+</style>
+<section class="w">
+  <div class="eye">Инфраструктура</div>
+  <h2>В комплексе и вокруг</h2>
+  <ul class="list" id="perks"></ul>
+</section>
+
+<style>
+.calc{border:1px solid #2c2c2c;background:var(--blk);color:#fff;border-radius:14px;padding:24px 18px}
+.calc h2{color:#fff}.calc .eye{color:var(--gold)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.seg button{min-height:44px;border:1px solid #3a3a3a;border-radius:10px;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#171717}
+.big{font-size:34px;font-weight:700;line-height:1.05}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin:20px 0 6px;color:#cfcac0}
+.row b{color:#fff;font-size:16px}
+input[type=range]{width:100%;accent-color:#e3c878;height:28px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.res div{border:1px solid #333;border-radius:10px;padding:12px}
+.res span{font-size:13px;color:#bdb6a2}.res b{display:block;font-size:19px;color:var(--gold)}
+.calc .small{color:#9d9a92;margin:14px 0 0}
+</style>
+<style>
+.rent{border:1px solid var(--line);border-radius:14px;padding:22px 18px}
+.rent .row{color:var(--mute)}.rent .row b{color:var(--ink)}
+.ys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.ys div{background:var(--soft);border-radius:10px;padding:12px 10px}
+.ys span{font-size:12px;color:var(--mute)}.ys b{display:block;font-size:18px;color:var(--ink);line-height:1.2}
+.ys div:last-child{background:var(--on)}.ys div:last-child b,.ys div:last-child span{color:var(--onink)}
+.mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.mode button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+.mode button[aria-pressed=true]{background:#171717;color:var(--gold);border-color:#171717}
+</style>
+<section class="w" id="rent">
+  <div class="rent">
+    <div class="eye">Инвестиция</div>
+    <h2>Сколько может приносить долгосрочная аренда</h2>
+    <div class="row"><span>Аренда в месяц</span><b id="rateV"></b></div>
+    <input type="range" id="rate" min="15000" max="45000" step="1000" value="27000" aria-label="Ставка аренды в месяц">
+    <div class="row"><span>Месяцев в аренде за год</span><b id="occV"></b></div>
+    <input type="range" id="occ" min="6" max="12" step="1" value="10" aria-label="Месяцев в аренде за год">
+    <div class="ys"><div><span>В месяц</span><b id="rM"></b></div><div><span>В год</span><b id="rY"></b></div><div><span>Доходность</span><b id="rP"></b></div></div>
+    <p class="small mute" style="margin:12px 0 0">Это пример, а не обещание: двигайте ползунки под свой сценарий. Доход валовый, до налогов и расходов на управление. По открытым оценкам рынка, валовая доходность на Раваи обычно 5–7% в год. Расчёт — для аренды от 30 дней: посуточная сдача в Таиланде требует отельной лицензии.</p>
+  </div>
+</section>
+
+<section class="w" id="calc">
+  <div class="calc">
+    <div class="eye">Калькулятор</div>
+    <h2>Сколько это стоит</h2>
+    <div class="seg" id="cur"><button aria-pressed="true" data-c="THB">฿ бат</button><button aria-pressed="false" data-c="USD">$ доллар</button><button aria-pressed="false" data-c="RUB">₽ рубль</button></div>
+    <div class="big" id="total"></div>
+    <div style="font-size:14px;color:#bdb6a2" id="m2"></div>
+    <div class="row"><span>Первый взнос</span><b id="dpL"></b></div>
+    <input type="range" id="dp" min="10" max="100" step="5" value="30" aria-label="Первый взнос, %">
+    <div class="row"><span>Срок рассрочки</span><b id="mL"></b></div>
+    <input type="range" id="mo" min="6" max="36" step="6" value="18" aria-label="Срок, месяцев">
+    <div class="res"><div><span>Взнос сейчас</span><b id="dpV"></b></div><div><span>В месяц</span><b id="mV"></b></div></div>
+    <p class="small">Пример расчёта без процентов. Точные условия рассрочки от застройщика уточнит менеджер. Рубли и доллары — по курсу из презентации.</p>
+  </div>
+</section>
+
+<style>
+.rawai{position:relative;border-radius:14px;overflow:hidden;color:#fff}
+.rawai img{aspect-ratio:4/5;object-fit:cover}
+.rawai div{position:absolute;inset:auto 0 0 0;padding:22px 18px;background:linear-gradient(180deg,transparent,rgba(10,10,10,.85) 40%)}
+.rawai h2{color:#fff;margin-bottom:8px}
+</style>
+<style>
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px;padding:10px 0;font-weight:600;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#171717;display:grid;place-items:center;font-size:18px}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);font-size:15px;padding-bottom:6px}
+</style>
+<section class="w" id="faq">
+  <div class="eye">Вопросы</div>
+  <h2>Что спрашивают перед покупкой</h2>
+  <details open><summary>Может ли иностранец купить квартиру?</summary><p>Да. По тайскому закону о кондоминиумах иностранцам может принадлежать до 49% площади проекта. В какой форме оформляется именно C304 — в собственность или в долгосрочную аренду, — менеджер подтвердит документами до брони.</p></details>
+  <details><summary>Как проходит покупка?</summary><p>Показ вживую или по видео, затем бронь юнита, договор с застройщиком и платежи по графику. Точные суммы, сроки и расходы на оформление фиксируются в договоре.</p></details>
+  <details><summary>Можно ли сдавать квартиру?</summary><p>Аренду на срок от 30 дней можно оформить обычным договором. Посуточная сдача в Таиланде считается отельной деятельностью и требует лицензии, поэтому сценарий аренды лучше обсудить заранее.</p></details>
+  <details><summary>Когда сдаётся комплекс?</summary><p>Комплекс строится. На разных площадках указаны разные сроки, поэтому актуальную дату сдачи и стадию стройки подтвердит менеджер.</p></details>
+  <details><summary>Можно ли купить, не прилетая?</summary><p>Показ и консультация проходят по видеосвязи. Какие шаги сделки можно пройти дистанционно, менеджер расскажет под вашу ситуацию.</p></details>
+</section>
+
+<section class="w" id="rawai">
+  <div class="rawai"><img src="img/rawai.webp" alt="Лодки у берега на Раваи" loading="lazy">
+    <div><h2>Приезжайте на Раваи</h2><p style="margin:0">Спокойный юг острова, рыбный рынок и рестораны у моря. С выбором нового дома мы поможем.</p></div></div>
+</section>
+
+<style>
+.form{background:var(--soft);border-radius:14px;padding:24px 18px}
+label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin:16px 0 6px}
+input[type=text],input[type=tel]{width:100%;min-height:50px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onink)}
+.err{color:#c0392b;font-size:13px;min-height:20px;margin:8px 0}
+#done{display:none}
+#done textarea{width:100%;min-height:140px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px;font:14px/1.45 Montserrat,sans-serif;margin:10px 0}
+.stack{display:grid;gap:10px}
+</style>
+<style>
+.pk{display:grid;gap:10px}
+.pk button{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:64px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600;font-size:15px}
+.pk button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.pk i{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:14px}
+.pk button[aria-pressed=true]{border-color:var(--goldd)}.pk button[aria-pressed=true] i{background:var(--gold);border-color:var(--gold);color:#171717}
+.pk button[aria-pressed=true] i::before{content:"✓"}
+</style>
+<section class="w" id="lead">
+  <div class="form">
+    <div id="fwrap">
+      <div class="eye">Заявка</div>
+      <h2>Приватный показ C304</h2>
+      <p class="mute">Покажем квартиру вживую или по видеосвязи. Отметьте, что прислать — подготовим лично для вас.</p>
+      <form id="f" novalidate>
+        <label for="nm">Как к вам обращаться</label>
+        <input type="text" id="nm" autocomplete="name" placeholder="Имя">
+        <label for="ph">Телефон или Telegram</label>
+        <input type="text" id="ph" autocomplete="tel" placeholder="Номер или @username">
+        <label>Цель покупки</label>
+        <div class="pills" data-g="goal"><button type="button" aria-pressed="true">Для жизни</button><button type="button" aria-pressed="false">Под сдачу</button><button type="button" aria-pressed="false">Пока изучаю</button></div>
+        <label>Что прислать вам лично</label>
+        <div class="pk" id="pk">
+          <button type="button" aria-pressed="true"><i></i><span>Персональный видеотур по C304<small>квартира, вид с балкона, территория</small></span></button>
+          <button type="button" aria-pressed="true"><i></i><span>Расчёт доходности от аренды<small>реальные ставки по Раваи</small></span></button>
+          <button type="button" aria-pressed="false"><i></i><span>Условия рассрочки от застройщика<small>график платежей под вас</small></span></button>
+          <button type="button" aria-pressed="false"><i></i><span>Подборка похожих квартир<small>для сравнения</small></span></button>
+        </div>
+        <label>Формат просмотра</label>
+        <div class="pills" data-g="fmt"><button type="button" aria-pressed="true">Видеозвонок</button><button type="button" aria-pressed="false">Вживую на Пхукете</button></div>
+        <div class="err" id="er"></div>
+        <button class="btn full" type="submit">Получить приватный пакет</button>
+      </form>
+    </div>
+    <div id="done">
+      <div class="eye">Почти готово</div>
+      <h2>Отправьте заявку менеджеру</h2>
+      <textarea id="msg" readonly></textarea>
+      <div class="stack">
+        <a class="btn full" id="tg" href="#" target="_blank" rel="noopener">Отправить в Telegram</a>
+        <a class="btn full" id="wa" href="#" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+        <button class="btn full out" type="button" id="cp" style="color:var(--ink);border-color:var(--line)">Скопировать текст</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--blk);color:#9d9a92;font-size:13px;margin-top:44px;padding:28px 18px 120px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#171717;padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.bar .w{display:flex;gap:12px;align-items:center}
+.bar .p{flex:1;line-height:1.25;color:#fff}.bar .p b{display:block;font-size:17px}.bar .p span{font-size:12px;color:#bdb6a2}
+.bar .btn{flex:none;min-height:46px}
+</style>
+<style>
+.share{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.share b{color:var(--ink);display:block}.share span{font-size:13px;color:var(--mute)}
+.share button{flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.lbx{position:fixed;inset:0;z-index:20;background:#0b0b0b;display:none;flex-direction:column}
+.lbx.on{display:flex}
+.lbx .sc{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.lbx .sc::-webkit-scrollbar{display:none}
+.lbx figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;padding:0 10px}
+.lbx img{max-height:78vh;object-fit:contain;border-radius:8px}
+.lbx figcaption{color:#fff;text-align:center;padding:12px;font-weight:600}
+.lbx .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.lbx .ln{display:flex;justify-content:center;gap:10px;padding:0 0 calc(20px + env(safe-area-inset-bottom))}
+.lbx .ln button{width:48px;height:48px;border-radius:50%;border:1px solid #444;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+.lbx .ln a{min-height:48px}
+</style>
+<section class="w"><div class="share"><div><b>Обсудите с близкими</b><span>Скопируем краткое описание квартиры</span></div><button type="button" id="shr">Скопировать</button></div></section>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Фото"><button class="x" id="lbxX" aria-label="Закрыть">×</button><div class="sc" id="lbxS"></div><div class="ln"><button id="lbP" aria-label="Назад">←</button><a class="btn" href="#lead" id="lbCta">Хочу на показ</a><button id="lbN" aria-label="Вперёд">→</button></div></div>
+<footer><div class="w">Title Adora · Раваи, Пхукет, Таиланд<br>Цены и наличие юнита актуальны на дату публикации.</div></footer>
+<div class="bar"><div class="w"><div class="p"><b>5 375 000 ฿</b><span>C304 · 43 м² · 3 этаж</span></div><a class="btn" href="#lead">Хочу посмотреть</a></div></div>
+
+<script>
+{
+// ← впишите контакты менеджера: TG='username', WA='66XXXXXXXXX'
+const TG='', WA='', LINK=''; // LINK — публичная ссылка на эту страницу
+const P={THB:5375000,USD:158200,RUB:13016000}, S={THB:' ฿',USD:' $',RUB:' ₽'}, A=43;
+let cur='THB';
+const $=id=>document.getElementById(id);
+try{const tg=window.Telegram&&Telegram.WebApp;if(tg&&tg.initData!==undefined){tg.ready();tg.expand()}}catch(_){}
+const fmt=(n,c)=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ')+S[c];
+
+const perks=[['Лагуна, бассейн 50 м и джакузи','M3 17c2 0 2-1.5 4-1.5S9 17 11 17s2-1.5 4-1.5 2 1.5 4 1.5M3 21c2 0 2-1.5 4-1.5S9 21 11 21s2-1.5 4-1.5 2 1.5 4 1.5M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 8h8M8 11h8'],
+['Детская водная зона','M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM5 21c0-4 3-7 7-7s7 3 7 7'],
+['Тропические зоны отдыха','M12 21V10M12 10C9 6 5 6 3 8M12 10c3-4 7-4 9-2M12 10c-1-4-4-6-7-6M12 10c1-4 4-6 7-6'],
+['Пляж в 400 метрах','M3 20h18M5 16c3-3 11-3 14 0M12 4v4M5.6 6.6l2.1 2.1M18.4 6.6l-2.1 2.1'],
+['Рыбный рынок и рестораны у моря','M3 12c3-5 10-5 14 0-4 5-11 5-14 0zM17 12l4-3v6zM8 11h.01'],
+['Международные школы поблизости','M3 9l9-5 9 5-9 5zM7 11v5c3 2 7 2 10 0v-5']];
+$('perks').innerHTML=perks.map(([t,d])=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${t}</li>`).join('');
+
+function calc(){
+  const p=P[cur], dp=+$('dp').value, mo=+$('mo').value;
+  $('total').textContent=fmt(p,cur);
+  $('m2').textContent=fmt(p/A,cur)+' за м²';
+  $('dpL').textContent=dp+'%';
+  $('mL').textContent=dp>=100?'—':mo+' мес.';
+  $('dpV').textContent=fmt(p*dp/100,cur);
+  $('mV').textContent=dp>=100?'—':fmt(p*(100-dp)/100/mo,cur);
+}
+$('cur').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;
+  for(const x of $('cur').children)x.setAttribute('aria-pressed',x===b);calc()});
+$('dp').addEventListener('input',calc);$('mo').addEventListener('input',calc);calc();
+
+const g=$('gal'),step=d=>g.scrollBy({left:d*g.clientWidth*.88,behavior:'smooth'});
+$('gp').onclick=()=>step(-1);$('gn').onclick=()=>step(1);
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+for(const grp of document.querySelectorAll('.pills'))grp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  for(const x of grp.children)x.setAttribute('aria-pressed',x===b)});
+const pick=n=>document.querySelector(`[data-g=${n}] [aria-pressed=true]`).textContent;
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nm=$('nm').value.trim(), ph=$('ph').value.trim();
+  if(!nm||ph.length<4){$('er').textContent='Укажите имя и телефон или Telegram';return}
+  $('er').textContent='';
+  const t=`Здравствуйте! Интересует Title Adora, юнит C304 (43 м², 3 этаж, 5 375 000 ฿).\nИмя: ${nm}\nКонтакт: ${ph}\nЦель: ${pick('goal')}\nПросмотр: ${pick('fmt')}\nРасчёт: взнос ${$('dp').value}%, ${$('mo').value} мес.\nПрислать: ${[...document.querySelectorAll('#pk [aria-pressed=true] span')].map(s=>s.firstChild.textContent.trim()).join('; ')||'—'}${want?'\nЗапрос: '+want:''}`;
+  $('msg').value=t;
+  const q=encodeURIComponent(t);
+  if(TG)$('tg').href=`https://t.me/${TG}?text=${q}`;else $('tg').style.display='none';
+  $('wa').href=WA?`https://wa.me/${WA}?text=${q}`:`https://wa.me/?text=${q}`;
+  $('fwrap').style.display='none';$('done').style.display='block';
+  $('lead').scrollIntoView({behavior:'smooth'});
+});
+let want='';
+document.querySelectorAll('[data-want]').forEach(a=>a.addEventListener('click',()=>{want=a.dataset.want}));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>$(b.dataset.go).scrollIntoView({behavior:'smooth'}));
+for(const b of $('pk').children)b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+
+// вкладки
+const tabs=[...$('tabs').children],sec=tabs.map(a=>$(a.getAttribute('href').slice(1)));
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=sec.indexOf(e.target);tabs.forEach((a,j)=>a.classList.toggle('on',i===j));const a=tabs[i],bar=$('tabs');bar.scrollTo({left:a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}},{rootMargin:'-45% 0px -50% 0px'});
+sec.forEach(s=>s&&io.observe(s));
+
+// точки галереи
+const figs=[...g.children];$('dots').innerHTML=figs.map(()=>'<i></i>').join('');
+const dots=[...$('dots').children];
+const gio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=figs.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',i===j))}},{root:g,threshold:.6});
+figs.forEach(f=>gio.observe(f));
+
+// лайтбокс
+const shots=[['img/hero.webp','Фасад Title Adora'],...figs.map(f=>[f.querySelector('img').getAttribute('src'),f.querySelector('figcaption').textContent]),['img/plan.webp','Планировка C304']];
+$('lbxS').innerHTML=shots.map(([s,c])=>`<figure><img src="${s}" alt=""><figcaption>${c}</figcaption></figure>`).join('');
+const L=$('lbx'),LS=$('lbxS');let last=null;
+const openL=i=>{last=document.activeElement;L.classList.add('on');document.body.style.overflow='hidden';LS.scrollLeft=i*LS.clientWidth;$('lbxX').focus()};
+const closeL=()=>{L.classList.remove('on');document.body.style.overflow='';last&&last.focus()};
+figs.forEach((f,i)=>f.onclick=()=>openL(i+1));
+$('heroPic').onclick=()=>openL(0);$('heroPic').onkeydown=e=>{if(e.key==='Enter')openL(0)};
+$('lbxX').onclick=closeL;$('lbCta').onclick=()=>{want='Показ после просмотра фото';closeL()};
+$('lbP').onclick=()=>LS.scrollBy({left:-LS.clientWidth,behavior:'smooth'});$('lbN').onclick=()=>LS.scrollBy({left:LS.clientWidth,behavior:'smooth'});
+document.addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key==='Escape')closeL();if(e.key==='ArrowRight')$('lbN').click();if(e.key==='ArrowLeft')$('lbP').click()});
+
+// точки на планировке
+const rooms=[[20,28,'Спальня','Отдельная комната с двуспальной кроватью и выходом на свой балкон.'],
+ [20,8,'Балкон спальни','Утренний кофе без выхода в гостиную.'],
+ [17,52,'Гардероб','Встроенная система хранения прямо в спальне.'],
+ [58,19,'Большой балкон','Столик на двоих и выход из гостиной.'],
+ [69,49,'Гостиная','Диван, ТВ‑зона и обеденный стол, выход на большой балкон.'],
+ [55,78,'Кухня','Линейная кухня с варочной панелью, мойкой и холодильником.'],
+ [17,76,'Санузел','Душевая, раковина и унитаз.']];
+const pb=$('planBox');pb.insertAdjacentHTML('beforeend',rooms.map(([x,y],i)=>`<button class="hs" type="button" style="left:${x}%;top:${y}%" aria-label="${rooms[i][2]}">${i+1}</button>`).join(''));
+const hs=[...pb.querySelectorAll('.hs')];
+const room=i=>{hs.forEach((b,j)=>b.classList.toggle('on',i===j));$('rn').textContent=i+1;$('rt').textContent=rooms[i][2];$('rd').textContent=rooms[i][3]};
+hs.forEach((b,i)=>b.onclick=()=>room(i));room(0);
+
+// лагуна
+const zones=[['Лагуна','Бассейн‑лагуна во всю длину двора. Парковка убрана под корпуса, поэтому между домами вода и зелень, а не машины.'],
+ ['Дорожка 50 м','Отдельный бассейн длиной 50 метров в окружении зелени — для тех, кто плавает всерьёз.'],
+ ['Детская зона','Fun Pool Seascape: водная площадка с горкой, фонтанами и мелководьем.'],
+ ['Островок и джакузи','Островок отдыха посреди лагуны, джакузи и лежаки, установленные прямо в воде.'],
+ ['Sky Pool','Бассейн и бар на крыше клубного корпуса.'],
+ ['Велнес','Велнес‑бассейн, парные и тренажёрный зал.'],
+ ['У воды','Терраса с шезлонгами, арочный тоннель над водой и подвесные качели.'],
+ ['Ещё','Коворкинг с переговорными, закрытый сад и беговая дорожка 450 м вокруг комплекса.']];
+$('zs').innerHTML=zones.map(([t],i)=>`<button type="button" aria-pressed="${!i}">${t}</button>`).join('');
+const zb=[...$('zs').children],zone=i=>{zb.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('zt').textContent=zones[i][0];$('zx').textContent=zones[i][1]};
+zb.forEach((b,i)=>b.onclick=()=>zone(i));zone(0);
+$('lgPic').onclick=()=>openL(2);$('lgPic').onkeydown=e=>{if(e.key==='Enter')openL(2)};
+
+// аренда
+function rent(){const r=+$('rate').value,m=+$('occ').value,yr=r*m;
+  $('rateV').textContent=fmt(r,'THB');$('occV').textContent=m;
+  $('rM').textContent=fmt(yr/12,'THB');$('rY').textContent=fmt(yr,'THB');$('rP').textContent=(yr/P.THB*100).toFixed(1).replace('.',',')+'%'}
+$('rate').oninput=rent;$('occ').oninput=rent;rent();
+
+new IntersectionObserver(es=>{document.querySelector('.bar').style.display=es[0].isIntersecting?'none':''},{threshold:.25}).observe($('f'));
+
+// поделиться
+$('shr').onclick=async()=>{try{await navigator.clipboard.writeText('Title Adora, Раваи (Пхукет) — квартира C304: 43 м², 3 этаж, 1 спальня, 2 балкона, окна на лагуну‑бассейн, 400 м до пляжа. Цена 5 375 000 ฿ (≈ 158 200 $).'+(LINK?' '+LINK:''));$('shr').textContent='Готово ✓'}catch(_){$('shr').textContent='Не получилось'}};
+
+// появление блоков
+const rv=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}},{threshold:.12});
+document.querySelectorAll('section:not(.hero),.band').forEach(s=>{s.classList.add('rv');rv.observe(s)});
+
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').value);$('cp').textContent='Скопировано'}catch(_){$('msg').select();$('cp').textContent='Выделено — скопируйте вручную'}});
+}
+</script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script>
+{
+const box=document.getElementById('m3');
+if(!window.THREE||!THREE.OrbitControls){document.getElementById('m3fb').style.display='flex'}else{
+const T=THREE, W=()=>box.clientWidth, H=()=>box.clientHeight;
+const R=new T.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(W(),H());
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+box.prepend(R.domElement);
+const S=new T.Scene(), C=new T.PerspectiveCamera(36,W()/H(),1,900);
+const O=new T.OrbitControls(C,R.domElement);
+O.enableDamping=true;O.enabled=false;R.domElement.style.touchAction='pan-y';O.maxPolarAngle=1.3;O.minDistance=14;O.maxDistance=210;O.enablePan=false;O.autoRotateSpeed=.7;
+
+S.add(new T.HemisphereLight(0xffffff,0xb7c4a6,.8));
+const sun=new T.DirectionalLight(0xfff0d8,.9);sun.position.set(-45,80,-35);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-65,right:65,top:40,bottom:-40,near:1,far:220});S.add(sun);
+
+const P=(x,y)=>[(x-540)/10,(y-510)/10];
+const M=c=>new T.MeshStandardMaterial({color:c,roughness:.85});
+const add=(g,m,x,y,z,sh=true)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;S.add(o);return o};
+const poly=(pts,col,y,h)=>{const s=new T.Shape(pts.map(([a,b])=>{const[x,z]=P(a,b);return new T.Vector2(x,-z)}));
+  const g=new T.ExtrudeGeometry(s,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);return add(g,M(col),0,y,0,false)};
+
+// участок: зелёная кромка и мощение
+const outer=[[45,332],[1025,335],[1072,698],[2,598]], inner=[[78,350],[1000,352],[1046,676],[26,584]];
+poly(outer,0x7da35a,-1,1);
+poly(inner,0xe7e2d6,0,.04);
+
+// лагуна
+const water=new T.MeshStandardMaterial({color:0x4cc3d9,roughness:.12,metalness:.05});
+const lag=[[165,470],[300,468],[420,482],[560,478],[640,492],[760,486],[900,478]];
+for(let i=0;i<lag.length-1;i++){const[a,b]=P(...lag[i]),[c,d]=P(...lag[i+1]),L=Math.hypot(c-a,d-b);
+  const m=add(new T.BoxGeometry(L,.1,3.6),water,(a+c)/2,.08,(b+d)/2,false);m.rotation.y=-Math.atan2(d-b,c-a);
+  add(new T.CylinderGeometry(1.8,1.8,.1,24),water,c,.08,d,false)}
+[[480,478,3],[600,490,2.6],[860,468,3.4]].forEach(([x,y,r])=>{const[a,b]=P(x,y);add(new T.CylinderGeometry(r,r,.11,32),water,a,.09,b,false)});
+{const[a,b]=P(122,500);add(new T.BoxGeometry(4.4,.12,17),water,a,.09,b,false);
+ const[c,d]=P(122,375);add(new T.BoxGeometry(6,2.6,4),M(0xf3efe6),c,1.3,d);add(new T.BoxGeometry(6.6,.25,4.6),M(0x2b2b2b),c,2.7,d)}
+
+// корпуса
+function tex(L,floors){const cv=document.createElement('canvas');cv.width=256;cv.height=64*floors;const g=cv.getContext('2d');
+  g.fillStyle='#f6f2ea';g.fillRect(0,0,256,cv.height);
+  for(let f=0;f<floors;f++){const y=f*64;g.fillStyle='#2f6b5d';g.fillRect(0,y+52,256,5);
+    for(let i=0;i<4;i++){g.fillStyle='#3d4b52';g.fillRect(12+i*62,y+12,38,34);g.fillStyle='#8b6c50';g.fillRect(8+i*62,y+46,46,5)}}
+  const t=new T.CanvasTexture(cv);t.wrapS=T.RepeatWrapping;t.repeat.x=Math.max(1,L/5);t.anisotropy=4;return t}
+const FL=4,FH=1.15,roof=M(0x6f5440),side=M(0xefe9de);
+function bar(x1,x2,y,d){const[a,z]=P(x1,y),[b]=P(x2,y),L=b-a,h=FL*FH;
+  const f=new T.MeshStandardMaterial({map:tex(L,FL),roughness:.8});
+  add(new T.BoxGeometry(L,h,d),[side,side,roof,side,f,f],(a+b)/2,h/2,z);
+  add(new T.BoxGeometry(L+.6,.25,d+.6),roof,(a+b)/2,h+.12,z)}
+const B=[['F',150,320,390,145,320,437],['G',345,530,405,345,530,442],['H',560,730,405,560,730,450],['I',760,960,415,760,960,455],
+ ['D',180,370,525,180,370,570],['C',390,580,535,400,580,577],['B',605,790,548,605,790,592],['A',805,990,578,815,990,618]];
+const labs=[];
+const mk=(cls,html)=>{const e=document.createElement('div');e.className='lb '+cls;e.innerHTML=html;box.appendChild(e);return e};
+B.forEach(([k,a,b,y,c,d,y2])=>{bar(a,b,y,3.4);bar(c,d,y2,3.4);
+  const n=y<500,[lx,lz]=P((a+b)/2,n?y-26:y2+26);labs.push([mk('k',k),new T.Vector3(lx,.3,lz),0])});
+
+// юнит C304: корпус C, сторона лагуны, 3 этаж
+const[ux,uz0]=P(525,535),uz=uz0-1.7,uy=2*FH+FH/2;
+const goldM=new T.MeshStandardMaterial({color:0xd4a640,emissive:0xb8892a,emissiveIntensity:.35,roughness:.35});
+add(new T.BoxGeometry(3.2,FH-.12,.9),goldM,ux,uy,uz-.25);
+const ring=add(new T.RingGeometry(2.3,2.8,48),new T.MeshBasicMaterial({color:0xd9b75f,transparent:true,opacity:.8,side:T.DoubleSide}),ux,.14,uz-2.6,false);ring.rotation.x=-Math.PI/2;
+labs.push([mk('u','C304<small>3 этаж · 43 м²</small>'),new T.Vector3(ux,uy+3.4,uz-.3),1]);
+
+// деревья по периметру и у лагуны
+const lf=[M(0x4f8a3f),M(0x6aa24c),M(0x3f7a3a)],tr=M(0x7a5a3a),sg=new T.SphereGeometry(1,10,8),cg=new T.CylinderGeometry(.14,.2,1,6);
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const tree=(x,z,s)=>{const t=add(cg,tr,x,.5*s,z);t.scale.set(1,s,1);const c=add(sg,lf[Math.floor(rnd()*3)],x,1.5*s,z);c.scale.setScalar(.85*s)};
+const edge=(p,q,n)=>{for(let i=0;i<n;i++){const t=(i+rnd()*.6)/n;const[x,z]=P(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t);tree(x,z,.9+rnd()*.7)}};
+edge([62,341],[1012,343],38);edge([1012,343],[1060,688],14);edge([1060,688],[14,592],40);edge([14,592],[62,341],10);
+for(let i=0;i<26;i++){const t=rnd();const x=170+t*720,y=455+rnd()*45+(rnd()>.5?-12:12);const[a,b]=P(x,y);if(Math.abs(b-(-3.5))<1.2)continue;tree(a,b,.6+rnd()*.4)}
+
+// камера
+const views={u:{p:[ux-11,30,uz-19],t:[ux,2,uz]},a:{p:[-43,114,-108],t:[0,0,3]}};
+let anim=null;
+function go(v){const s=views[v],from=C.position.clone(),ft=O.target.clone(),to=new T.Vector3(...s.p),tt=new T.Vector3(...s.t),t0=performance.now(),
+  red=matchMedia('(prefers-reduced-motion:reduce)').matches;anim=k=>{const e=red?1:Math.min(1,(k-t0)/1100),q=e<.5?2*e*e:1-((-2*e+2)**2)/2;
+  C.position.lerpVectors(from,to,q);O.target.lerpVectors(ft,tt,q);if(e>=1)anim=null}}
+C.position.set(...views.a.p);O.target.set(...views.a.t);let first=true;
+const btn=id=>document.getElementById(id);
+btn('m3u').onclick=()=>{go('u');btn('m3u').classList.add('on');btn('m3a').classList.remove('on')};
+btn('m3a').onclick=()=>{go('a');btn('m3a').classList.add('on');btn('m3u').classList.remove('on')};
+btn('m3r').onclick=()=>{O.autoRotate=!O.autoRotate;btn('m3r').classList.toggle('on',O.autoRotate)};
+O.addEventListener('start',()=>{anim=null});
+const live=on=>{O.enabled=on;box.classList.toggle('live',on);R.domElement.style.touchAction=on?'none':'pan-y'};
+box.addEventListener('click',()=>{if(!O.enabled)live(true)});
+
+const v=new T.Vector3();let vis=true,t1=0;
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&first){first=false;go('u')}if(!vis&&O.enabled)live(false)},{threshold:.35}).observe(box);
+const ro=new ResizeObserver(()=>{R.setSize(W(),H());C.aspect=W()/H();C.updateProjectionMatrix()});ro.observe(box);
+function loop(k){requestAnimationFrame(loop);if(!vis)return;
+  if(anim)anim(k);O.update();
+  ring.scale.setScalar(1+.12*Math.sin(k/350));ring.material.opacity=.55+.3*Math.sin(k/350);
+  R.render(S,C);
+  for(const[e,p,u]of labs){v.copy(p).project(C);const x=(v.x+1)/2*W(),y=(1-v.y)/2*H();
+    e.style.display=v.z>1?'none':'';e.style.transform=u?`translate(${x}px,${y}px) translate(-50%,-100%)`:`translate(${x}px,${y}px)`}}
+requestAnimationFrame(loop);
+}}
+</script>
+</body>
+</html>
