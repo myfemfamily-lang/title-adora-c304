@@ -8,13 +8,13 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 @font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(fonts/montserrat-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
-@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(fonts/montserrat-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+20AC,U+20BD,U+0E3F,U+2190-2193}
+@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(fonts/montserrat-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+20AC,U+20BD,U+0E3F}
 @font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(fonts/montserrat-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
-@font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(fonts/montserrat-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+20AC,U+20BD,U+0E3F,U+2190-2193}
+@font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(fonts/montserrat-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+20AC,U+20BD,U+0E3F}
 @font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(fonts/montserrat-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
-@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(fonts/montserrat-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+20AC,U+20BD,U+0E3F,U+2190-2193}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(fonts/montserrat-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+20AC,U+20BD,U+0E3F}
 @font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(fonts/montserrat-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
-@font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+20AC,U+20BD,U+0E3F,U+2190-2193}
+@font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2010-2027,U+20AC,U+20BD,U+0E3F}
 </style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--soft:light-dark(#f5f5f3,#1b1b1b);--ink:light-dark(#262626,#f2f0ea);--txt:light-dark(#2f2f2f,#dcd9d1);--mute:light-dark(#7a7a7a,#9a978f);--line:light-dark(#e4e4e0,#2c2c2c);--gold:#f3e2ac;--on:light-dark(#171717,#f3e2ac);--onink:light-dark(#f3e2ac,#171717);--goldd:light-dark(#a8873c,#d9bd6e);--blk:#171717}
@@ -42,17 +42,17 @@ button,input{font:inherit}
 
 <style>
 .top{background:var(--blk);color:#fff}
-.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;min-height:64px}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px;min-height:56px}
 .brand{line-height:1.1}.brand b{display:block;font-size:18px;letter-spacing:.01em}.brand span{font-size:12px;color:#bdb6a2}
 .top .btn{min-height:44px;font-size:13px;padding:0 14px}
 .crumb{font-size:13px;color:var(--mute);padding:14px 18px 0}.crumb span{color:var(--goldd)}
-.hero{padding-top:22px}
-.hero h1{font-size:38px;line-height:1.08;margin-bottom:14px}
+.hero{padding-top:16px}.intro{padding-top:8px}
+.hero h1{font-size:clamp(25px,7.2vw,34px);line-height:1.1;margin-bottom:12px}
 .lead{font-size:18px;color:var(--ink);margin-bottom:10px}
-.pic{border-radius:14px;overflow:hidden;margin-top:22px;position:relative}
-.pic img{aspect-ratio:5/4;object-fit:cover;object-position:40% 35%}
+.pic{border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in}
+.pic img{aspect-ratio:4/3;object-fit:cover;object-position:35% 60%}
 .badge{position:absolute;left:12px;bottom:12px;background:rgba(23,23,23,.82);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600}
-.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:22px 0 16px}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:14px 0 0}
 .price b{font-size:32px;color:var(--ink);line-height:1}
 .price span{font-size:14px;color:var(--mute)}
 .ctas{display:flex;gap:10px;flex-wrap:wrap}.ctas .btn{flex:1 1 150px;padding:0 12px;white-space:nowrap;gap:8px}
@@ -65,16 +65,17 @@ button,input{font:inherit}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
 </style>
 <header class="top"><div class="w"><div class="brand"><b>Title Adora</b><span>Раваи · Пхукет</span></div><a class="btn out" href="#lead">▸ Консультация</a></div></header>
-<div class="w crumb">Пхукет / Раваи / <span>Юнит C304</span></div>
 <section class="w hero">
-  <div class="eye">Приватный показ · Юнит C304</div>
   <h1>Квартира с видом на лагуну в Title Adora</h1>
+  <div class="pic" id="heroPic" role="button" tabindex="0" aria-label="Открыть фото"><img src="img/lagoon.webp" alt="Лагуна‑бассейн между корпусами Title Adora" fetchpriority="high"><span class="badge">Визуализация · лагуна между корпусами</span></div>
+  <div class="price"><b>5 375 000 ฿</b><span>≈ 158 200 $ · 13 016 000 ₽</span></div>
+</section>
+<section class="w intro">
+  <div class="eye">Приватный показ · Юнит C304</div>
   <p class="lead">43 м² с двумя балконами в пяти минутах от моря.</p>
   <p class="mute">Третий этаж, окна на лагуну‑бассейн длиной во весь двор, пляж в 400 метрах. Подходит для жизни и для долгосрочной аренды.</p>
-  <div class="price"><b>5 375 000 ฿</b><span>≈ 158 200 $ · 13 016 000 ₽</span></div>
   <div class="ctas"><a class="btn" href="#lead" data-want="Приватный показ">Приватный показ</a><a class="btn ghost" href="#loc">Смотреть в 3D</a></div>
   <div class="hl"><button type="button" data-go="plan">2 балкона</button><button type="button" data-go="lagoon">Окна на лагуну</button><button type="button" data-go="rawai">400 м до пляжа</button><button type="button" data-go="rent">Доход от аренды</button></div>
-  <div class="pic" id="heroPic" role="button" tabindex="0" aria-label="Открыть фото"><img src="img/hero.webp" alt="Фасад комплекса Title Adora на закате"><span class="badge">Раваи, юг Пхукета</span></div>
 </section>
 
 <style>
@@ -85,7 +86,7 @@ button,input{font:inherit}
 .facts span{font-size:14px;color:var(--mute)}
 </style>
 <style>
-.tabs{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:28px}
+.tabs{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:24px}
 .tabs .w{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}.tabs .w::-webkit-scrollbar{display:none}
 .tabs a{flex:none;min-height:38px;display:flex;align-items:center;padding:0 14px;border-radius:99px;font-size:14px;font-weight:600;color:var(--mute);text-decoration:none;border:1px solid transparent}
 .tabs a.on{background:var(--on);color:var(--onink)}
@@ -119,11 +120,17 @@ button,input{font:inherit}
 <section class="w" id="photos" style="padding-inline:0">
   <div style="padding:0 18px"><div class="eye">Фото · нажмите, чтобы открыть</div><h2>Как здесь живётся</h2></div>
   <div class="gal" id="gal" tabindex="0" aria-label="Фотогалерея">
-    <figure><img src="img/interior.webp" alt="Гостиная с кухней" loading="lazy"><figcaption>Интерьер: гостиная и кухня</figcaption></figure>
-    <figure><img src="img/pool.webp" alt="Детская водная зона" loading="lazy"><figcaption>Бассейны и детская водная зона</figcaption></figure>
-    <figure><img src="img/wide.webp" alt="Въездная площадь с фонтаном" loading="lazy"><figcaption>Въездная площадь с фонтаном</figcaption></figure>
+    <figure><img src="img/interior.webp" alt="Гостиная с кухней" loading="lazy"><figcaption>Гостиная и кухня</figcaption></figure>
+    <figure><img src="img/bed.webp" alt="Спальня" loading="lazy"><figcaption>Спальня · визуализация</figcaption></figure>
+    <figure><img src="img/bath.webp" alt="Санузел" loading="lazy"><figcaption>Санузел с душевой</figcaption></figure>
+    <figure><img src="img/kids.webp" alt="Детская водная зона в лагуне" loading="lazy"><figcaption>Лагуна и детская водная зона</figcaption></figure>
+    <figure><img src="img/sky.webp" alt="Бассейн на крыше" loading="lazy"><figcaption>Sky Pool на крыше · визуализация</figcaption></figure>
+    <figure><img src="img/gym.webp" alt="Тренажёрный зал" loading="lazy"><figcaption>Тренажёрный зал</figcaption></figure>
+    <figure><img src="img/aerial.webp" alt="Комплекс с высоты" loading="lazy"><figcaption>Комплекс с высоты: фонтан и лагуна</figcaption></figure>
+    <figure><img src="img/hero.webp" alt="Фасад на закате" loading="lazy"><figcaption>Фасад и въездная площадь</figcaption></figure>
     <figure><img src="img/rawai.webp" alt="Лодки у берега на Раваи" loading="lazy"><figcaption>Берег Раваи в 400 м</figcaption></figure>
   </div>
+  <p class="small mute" style="padding:8px 18px 0;margin:0">Комплекс строится: часть изображений — визуализации застройщика, отделка и мебель могут отличаться.</p>
   <div class="gnav"><div class="dots" id="dots"></div><button class="nav" id="gp" aria-label="Назад">←</button><button class="nav" id="gn" aria-label="Вперёд">→</button></div>
 </section>
 
@@ -193,7 +200,7 @@ button,input{font:inherit}
   <div class="eye">Лагуна · под окнами C304</div>
   <h2>Двор, в котором вместо парковки — вода</h2>
   <p class="mute">Лагунный бассейн тянется по всей длине двора между двумя рядами корпусов. Именно на него выходят окна и балконы C304.</p>
-  <div class="lg" id="lgPic" role="button" tabindex="0" aria-label="Открыть фото"><img src="img/pool.webp" alt="Лагуна и детская водная зона" loading="lazy"><span>Визуализация застройщика</span></div>
+  <div class="lg" id="lgPic" role="button" tabindex="0" aria-label="Открыть фото"><img src="img/kids.webp" alt="Лагуна и детская водная зона" loading="lazy"><span>Визуализация застройщика</span></div>
   <div class="nums"><div><b>50 м</b><span>бассейн для плавания</span></div><div><b>27</b><span>объектов для жизни</span></div><div><b>450 м</b><span>трек для бега</span></div></div>
   <div class="zs" id="zs" role="group" aria-label="Зоны лагуны"></div>
   <div class="zd" aria-live="polite"><b id="zt"></b><span id="zx"></span></div>
@@ -283,10 +290,10 @@ details p{color:var(--mute);font-size:15px;padding-bottom:6px}
 <section class="w" id="faq">
   <div class="eye">Вопросы</div>
   <h2>Что спрашивают перед покупкой</h2>
-  <details open><summary>Может ли иностранец купить квартиру?</summary><p>Да. По тайскому закону о кондоминиумах иностранцам может принадлежать до 49% площади проекта. В какой форме оформляется именно C304 — в собственность или в долгосрочную аренду, — менеджер подтвердит документами до брони.</p></details>
-  <details><summary>Как проходит покупка?</summary><p>Показ вживую или по видео, затем бронь юнита, договор с застройщиком и платежи по графику. Точные суммы, сроки и расходы на оформление фиксируются в договоре.</p></details>
+  <details open><summary>Может ли иностранец купить квартиру?</summary><p>Да. По тайскому закону о кондоминиумах иностранцам может принадлежать до 49% площади проекта. Квартира оформляется в собственность (freehold) или в долгосрочную аренду (leasehold) — это зависит от свободной квоты на момент брони. Форму для C304 менеджер подтвердит документами.</p></details>
+  <details><summary>Как проходит покупка?</summary><p>Показ вживую или по видео, затем депозит при бронировании, платёж при подписании договора, платежи по этапам стройки и финальный платёж при передаче квартиры. Точные суммы и сроки фиксируются в договоре.</p></details>
   <details><summary>Можно ли сдавать квартиру?</summary><p>Аренду на срок от 30 дней можно оформить обычным договором. Посуточная сдача в Таиланде считается отельной деятельностью и требует лицензии, поэтому сценарий аренды лучше обсудить заранее.</p></details>
-  <details><summary>Когда сдаётся комплекс?</summary><p>Комплекс строится. На разных площадках указаны разные сроки, поэтому актуальную дату сдачи и стадию стройки подтвердит менеджер.</p></details>
+  <details><summary>Когда сдаётся комплекс?</summary><p>Ориентир — I квартал 2027 года. По открытым данным на ноябрь 2026 года общая готовность комплекса около 78%. Актуальную дату сдачи подтвердит менеджер.</p></details>
   <details><summary>Можно ли купить, не прилетая?</summary><p>Показ и консультация проходят по видеосвязи. Какие шаги сделки можно пройти дистанционно, менеджер расскажет под вашу ситуацию.</p></details>
 </section>
 
@@ -450,7 +457,7 @@ const gio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){c
 figs.forEach(f=>gio.observe(f));
 
 // лайтбокс
-const shots=[['img/hero.webp','Фасад Title Adora'],...figs.map(f=>[f.querySelector('img').getAttribute('src'),f.querySelector('figcaption').textContent]),['img/plan.webp','Планировка C304']];
+const shots=[['img/lagoon.webp','Лагуна между корпусами'],...figs.map(f=>[f.querySelector('img').getAttribute('src'),f.querySelector('figcaption').textContent]),['img/plan.webp','Планировка C304']];
 $('lbxS').innerHTML=shots.map(([s,c])=>`<figure><img src="${s}" alt=""><figcaption>${c}</figcaption></figure>`).join('');
 const L=$('lbx'),LS=$('lbxS');let last=null;
 const openL=i=>{last=document.activeElement;L.classList.add('on');document.body.style.overflow='hidden';LS.scrollLeft=i*LS.clientWidth;$('lbxX').focus()};
@@ -486,7 +493,7 @@ const zones=[['Лагуна','Бассейн‑лагуна во всю длин
 $('zs').innerHTML=zones.map(([t],i)=>`<button type="button" aria-pressed="${!i}">${t}</button>`).join('');
 const zb=[...$('zs').children],zone=i=>{zb.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('zt').textContent=zones[i][0];$('zx').textContent=zones[i][1]};
 zb.forEach((b,i)=>b.onclick=()=>zone(i));zone(0);
-$('lgPic').onclick=()=>openL(2);$('lgPic').onkeydown=e=>{if(e.key==='Enter')openL(2)};
+$('lgPic').onclick=()=>openL(4);$('lgPic').onkeydown=e=>{if(e.key==='Enter')openL(4)};
 
 // аренда
 function rent(){const r=+$('rate').value,m=+$('occ').value,yr=r*m;
