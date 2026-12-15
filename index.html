@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Title Adora · C304</title>
-<meta name="description" content="Мобильный мини-апп для продажи квартиры C304 в комплексе Title Adora на Раваи, Пхукет. Покупатель листает фото, планировку и вращает 3D-схему комплекса с отмеченным юнитом, нажимает на точки планировки, смотрит зоны лагуны‑бассейна, считает пример рассрочки и долгосрочной аренды, читает ответы на вопросы и оставляет заявку на приватный показ. Строгий стиль агентства недвижимости: белый фон, чёрная шапка, Montserrat, кремово-золотые кнопки.">
+<meta name="description" content="Мобильный мини-апп для продажи квартиры C304 в комплексе Title Adora на Раваи, Пхукет. Покупатель листает фото, планировку и вращает 3D-схему комплекса с отмеченным юнитом, нажимает на точки планировки, смотрит зоны лагуны‑бассейна, видит схему пути до моря, сроки сдачи, полный расчёт стоимости с дополнительными расходами и оставляет заявку на приватный показ. Строгий стиль агентства недвижимости: белый фон, чёрная шапка, Montserrat, кремово-золотые кнопки.">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 @font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(fonts/montserrat-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-04FF,U+2116}
@@ -46,7 +46,7 @@ button,input{font:inherit}
 .brand{line-height:1.1}.brand b{display:block;font-size:18px;letter-spacing:.01em}.brand span{font-size:12px;color:#bdb6a2}
 .top .btn{min-height:44px;font-size:13px;padding:0 14px}
 .crumb{font-size:13px;color:var(--mute);padding:14px 18px 0}.crumb span{color:var(--goldd)}
-.hero{padding-top:16px}.intro{padding-top:8px}
+.hero{padding-top:16px}.intro{padding-top:18px}
 .hero h1{font-size:clamp(25px,7.2vw,34px);line-height:1.1;margin-bottom:12px}
 .lead{font-size:18px;color:var(--ink);margin-bottom:10px}
 .pic{border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in}
@@ -71,11 +71,10 @@ button,input{font:inherit}
   <div class="price"><b>5 375 000 ฿</b><span>≈ 158 200 $ · 13 016 000 ₽</span></div>
 </section>
 <section class="w intro">
-  <div class="eye">Приватный показ · Юнит C304</div>
-  <p class="lead">43 м² с двумя балконами в пяти минутах от моря.</p>
-  <p class="mute">Третий этаж, окна на лагуну‑бассейн длиной во весь двор, пляж в 400 метрах. Подходит для жизни и для долгосрочной аренды.</p>
-  <div class="ctas"><a class="btn" href="#lead" data-want="Приватный показ">Приватный показ</a><a class="btn ghost" href="#loc">Смотреть в 3D</a></div>
-  <div class="hl"><button type="button" data-go="plan">2 балкона</button><button type="button" data-go="lagoon">Окна на лагуну</button><button type="button" data-go="rawai">400 м до пляжа</button><button type="button" data-go="rent">Доход от аренды</button></div>
+  <p class="lead">Просыпаетесь — под балконом вода. До моря пять минут пешком.</p>
+  <p class="mute">Квартира 43 м² на третьем этаже: спальня, гостиная с кухней и два балкона. Дом почти достроен — ключи ждём в начале 2027 года.</p>
+  <a class="btn full" href="#lead" data-want="Приватный показ">Записаться на приватный показ</a>
+  <div class="hl"><button type="button" data-go="lagoon">Окна на лагуну</button><button type="button" data-go="sea">5 минут до моря</button><button type="button" data-go="when">Сдача в начале 2027</button><button type="button" data-go="calc">Все расходы посчитаны</button></div>
 </section>
 
 <style>
@@ -91,19 +90,28 @@ button,input{font:inherit}
 .tabs a{flex:none;min-height:38px;display:flex;align-items:center;padding:0 14px;border-radius:99px;font-size:14px;font-weight:600;color:var(--mute);text-decoration:none;border:1px solid transparent}
 .tabs a.on{background:var(--on);color:var(--onink)}
 </style>
-<nav class="tabs" aria-label="Разделы"><div class="w" id="tabs"><a href="#facts">О квартире</a><a href="#photos">Фото</a><a href="#plan">Планировка</a><a href="#loc">3D</a><a href="#lagoon">Лагуна</a><a href="#rent">Доход</a><a href="#calc">Цена</a><a href="#faq">Вопросы</a><a href="#lead">Заявка</a></div></nav>
+<nav class="tabs" aria-label="Разделы"><div class="w" id="tabs"><a href="#facts">Что получаете</a><a href="#photos">Фото</a><a href="#plan">Планировка</a><a href="#loc">Где</a><a href="#lagoon">Лагуна</a><a href="#sea">Море</a><a href="#when">Сроки</a><a href="#calc">Цена</a><a href="#rent">Доход</a><a href="#lead">Заявка</a></div></nav>
+<style>
+.pl{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.pl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.pl i{width:44px;height:44px;border-radius:50%;background:var(--on);color:var(--onink);display:grid;place-items:center;font-style:normal;font-weight:700}
+.pl b{display:block;color:var(--ink);font-size:17px;line-height:1.25;margin-bottom:2px}.pl span{color:var(--mute);font-size:15px}
+.mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.mini span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--ink)}
+</style>
 <div class="band" id="facts" style="margin-top:0"><div class="w">
-  <div class="eye">Параметры</div>
-  <h2>Коротко о квартире</h2>
-  <div class="facts">
-    <div><b>43 м²</b><span>общая площадь</span></div>
-    <div><b>3 этаж</b><span>корпус C, юнит 304</span></div>
-    <div><b>400 м</b><span>до пляжа</span></div>
-    <div><b>125 000 ฿</b><span>цена за м²</span></div>
-    <div><b>1 + гостиная</b><span>спальня и кухня‑гостиная</span></div>
-    <div><b>2 балкона</b><span>из спальни и гостиной</span></div>
-  </div>
-  <p class="small mute" style="margin:20px 0 0">Застройщик — Rhom Bho Property PLC, бренд The Title. В комплексе 8 четырёхэтажных корпусов, клубный корпус и 210 квартир.</p>
+  <div class="eye">Коротко и по‑человечески</div>
+  <h2>Что вы получаете</h2>
+  <ul class="pl">
+    <li><i>1</i><div><b>Вода под окнами</b><span>Оба балкона смотрят на лагуну‑бассейн, а не на дорогу или парковку. Спустились — и вы у воды.</span></div></li>
+    <li><i>2</i><div><b>Море в пяти минутах пешком</b><span>400 метров до берега Раваи. Без машины и такси.</span></div></li>
+    <li><i>3</i><div><b>Ключи уже скоро</b><span>Дом готов примерно на 78%. Сдача — ориентир первый квартал 2027 года, ждать годами не придётся.</span></div></li>
+    <li><i>4</i><div><b>Цена без сюрпризов</b><span>Мы заранее посчитали все дополнительные расходы: сверху выходит около 2,5%. Полный расчёт — ниже.</span></div></li>
+    <li><i>5</i><div><b>Квартира, которая может зарабатывать</b><span>Пока вас нет, её можно сдавать на срок от месяца. Ориентир по Раваи — 5–7% годовых до расходов.</span></div></li>
+    <li><i>6</i><div><b>Тихий дом, а не муравейник</b><span>Всего четыре этажа и 210 квартир на весь комплекс. Бассейн 50 метров и спортзал — прямо во дворе.</span></div></li>
+    <li><i>7</i><div><b>Застройщик с историей</b><span>Rhom Bho Property — публичная компания с Тайской биржи. По данным каталогов, сдала больше 6 000 квартир.</span></div></li>
+  </ul>
+  <div class="mini"><span>43 м²</span><span>3 этаж</span><span>1 спальня</span><span>2 балкона</span><span>корпус C</span></div>
 </div></div>
 
 <style>
@@ -128,7 +136,6 @@ button,input{font:inherit}
     <figure><img src="img/gym.webp" alt="Тренажёрный зал" loading="lazy"><figcaption>Тренажёрный зал</figcaption></figure>
     <figure><img src="img/aerial.webp" alt="Комплекс с высоты" loading="lazy"><figcaption>Комплекс с высоты: фонтан и лагуна</figcaption></figure>
     <figure><img src="img/hero.webp" alt="Фасад на закате" loading="lazy"><figcaption>Фасад и въездная площадь</figcaption></figure>
-    <figure><img src="img/rawai.webp" alt="Лодки у берега на Раваи" loading="lazy"><figcaption>Берег Раваи в 400 м</figcaption></figure>
   </div>
   <p class="small mute" style="padding:8px 18px 0;margin:0">Комплекс строится: часть изображений — визуализации застройщика, отделка и мебель могут отличаться.</p>
   <div class="gnav"><div class="dots" id="dots"></div><button class="nav" id="gp" aria-label="Назад">←</button><button class="nav" id="gn" aria-label="Вперёд">→</button></div>
@@ -190,7 +197,7 @@ button,input{font:inherit}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 18px}
 .nums div{background:var(--on);color:var(--onink);border-radius:12px;padding:14px 10px;overflow-wrap:anywhere}
 .nums b{display:block;font-size:24px;line-height:1.1}.nums span{font-size:12px;opacity:.85}
-.zs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.zs::-webkit-scrollbar{display:none}
+.zs{margin-top:14px!important;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.zs::-webkit-scrollbar{display:none}
 .zs button{flex:none;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
 .zs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#171717}
 .zd{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;min-height:120px}
@@ -201,38 +208,100 @@ button,input{font:inherit}
   <h2>Двор, в котором вместо парковки — вода</h2>
   <p class="mute">Лагунный бассейн тянется по всей длине двора между двумя рядами корпусов. Именно на него выходят окна и балконы C304.</p>
   <div class="lg" id="lgPic" role="button" tabindex="0" aria-label="Открыть фото"><img src="img/kids.webp" alt="Лагуна и детская водная зона" loading="lazy"><span>Визуализация застройщика</span></div>
-  <div class="nums"><div><b>50 м</b><span>бассейн для плавания</span></div><div><b>27</b><span>объектов для жизни</span></div><div><b>450 м</b><span>трек для бега</span></div></div>
-  <div class="zs" id="zs" role="group" aria-label="Зоны лагуны"></div>
+    <div class="zs" id="zs" role="group" aria-label="Зоны лагуны"></div>
   <div class="zd" aria-live="polite"><b id="zt"></b><span id="zx"></span></div>
   <p class="small mute" style="margin-top:12px">По описаниям застройщика и агентств. Комплекс строится, состав зон может измениться — актуальный список подтвердит менеджер.</p>
 </section>
 
 <style>
-.list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;padding:0;margin:0;list-style:none}
-.list li{border-top:1px solid var(--line);padding:14px 0;font-weight:600;font-size:15px;color:var(--ink)}
-.list svg{display:block;width:26px;height:26px;color:var(--goldd);margin-bottom:8px}
+.walk{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,light-dark(#efe7d6,#2a2618) 0%,light-dark(#f3ead2,#2f2a19) 86%,#4cc3d9 86%,#2a9fc0 100%);padding:22px 16px 18px;color:var(--ink)}
+.walk .big{display:flex;gap:22px;margin-bottom:30px}
+.walk .big b{display:block;font-size:32px;line-height:1.05;color:var(--ink)}.walk .big span{font-size:14px;font-weight:600}
+.track{position:relative;height:44px;margin:0 10px}
+.track::before{content:"";position:absolute;left:0;right:0;top:20px;border-top:3px dashed light-dark(#171717,#f3e2ac);opacity:.55}
+.track u{position:absolute;top:13px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);border:3px solid light-dark(#171717,#f3e2ac)}
+.track em{position:absolute;top:-12px;font-style:normal;font-size:12px;font-weight:700;transform:translateX(-50%);white-space:nowrap}
+.track .me{position:absolute;top:9px;left:0;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--gold);border:3px solid #171717;box-shadow:0 3px 8px rgba(0,0,0,.3);animation:go 6s linear infinite}
+@keyframes go{0%{left:0}85%,100%{left:100%}}
+.ends{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-top:6px}
+.ends span:last-child{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.shore{border-radius:14px;overflow:hidden;margin-top:12px}.shore img{aspect-ratio:16/9;object-fit:cover}
 </style>
-<section class="w">
-  <div class="eye">Инфраструктура</div>
-  <h2>В комплексе и вокруг</h2>
-  <ul class="list" id="perks"></ul>
+<section class="w" id="sea">
+  <div class="eye">До моря</div>
+  <h2>Пять минут пешком — и вы у океана</h2>
+  <div class="walk" role="img" aria-label="Схема: от комплекса до моря 400 метров, около пяти минут пешком">
+    <div class="big"><div><b>400 м</b><span>до берега</span></div><div><b>≈ 5 мин</b><span>пешком</span></div></div>
+    <div class="track"><u style="left:0"></u><u style="left:20%"></u><u style="left:40%"></u><u style="left:60%"></u><u style="left:80%"></u><u style="left:100%"></u>
+      <em style="left:20%">1 мин</em><em style="left:40%">2 мин</em><em style="left:60%">3 мин</em><em style="left:80%">4 мин</em><i class="me"></i></div>
+    <div class="ends"><span>Ваш дом</span><span>Море</span></div>
+  </div>
+  <div class="shore"><img src="img/rawai.webp" alt="Лодки у берега на Раваи" loading="lazy"></div>
+  <p class="mute" style="margin-top:12px">Берег Раваи — это набережная с лодками, рыбным рынком и ресторанами у воды. Купаться обычно ездят на соседний пляж Най Харн — на машине или байке.</p>
+  <p class="small mute">Схема условная. Время — при обычном шаге, расстояние — по данным застройщика.</p>
 </section>
 
 <style>
-.calc{border:1px solid #2c2c2c;background:var(--blk);color:#fff;border-radius:14px;padding:24px 18px}
-.calc h2{color:#fff}.calc .eye{color:var(--gold)}
+.tl{border:1px solid var(--line);border-radius:14px;padding:20px 16px}
+.pg{height:14px;border-radius:99px;background:var(--soft);overflow:hidden;margin:10px 0 6px}
+.pg i{display:block;height:100%;width:78%;background:linear-gradient(90deg,#d9bd6e,#f3e2ac);border-radius:99px}
+.tl .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.tl .hd b{font-size:36px;color:var(--ink);line-height:1}.tl .hd span{font-size:14px;color:var(--mute);text-align:right}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.st div{border-top:3px solid var(--line);padding-top:8px;font-size:13px;color:var(--mute)}
+.st div.dn{border-color:var(--goldd)}.st div.nx{border-color:var(--on)}
+.st b{display:block;color:var(--ink);font-size:14px}
+.sub{display:grid;gap:8px;margin-top:18px;font-size:13px;color:var(--mute)}
+.sub div{display:grid;grid-template-columns:minmax(0,1fr) 80px 42px;gap:10px;align-items:center}
+.sub s{display:block;height:6px;border-radius:9px;background:var(--soft);overflow:hidden;text-decoration:none}.sub s i{display:block;height:100%;background:var(--goldd)}
+.sub b{color:var(--ink);text-align:right}
+</style>
+<section class="w" id="when">
+  <div class="eye">Сроки</div>
+  <h2>Когда вы получите ключи</h2>
+  <div class="tl">
+    <div class="hd"><b>78%</b><span>готовность дома<br>на ноябрь 2026</span></div>
+    <div class="pg"><i></i></div>
+    <div class="st"><div class="dn"><b>Апрель 2025</b>старт проекта</div><div class="dn"><b>Ноябрь 2026</b>готово на 78%</div><div class="nx"><b>I квартал 2027</b>сдача, ориентир</div></div>
+    <div class="sub"><div>Каркас и конструкции<s><i style="width:100%"></i></s><b>100%</b></div><div>Фасады и отделка<s><i style="width:66%"></i></s><b>66%</b></div><div>Инженерные системы<s><i style="width:68%"></i></s><b>68%</b></div></div>
+  </div>
+  <p class="mute" style="margin-top:12px">Самое рискованное в стройке уже позади: каркас готов полностью, идут отделка и коммуникации. Точную дату передачи ключей для C304 закрепим в договоре.</p>
+  <p class="small mute">Цифры готовности — по открытым данным агентств на ноябрь 2026 года.</p>
+</section>
+
+<style>
+.cost{background:var(--blk);color:#fff;border-radius:14px;border:1px solid #2c2c2c;padding:24px 18px}
+.cost h2{color:#fff}.cost .eye{color:var(--gold)}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:18px}
 .seg button{min-height:44px;border:1px solid #3a3a3a;border-radius:10px;background:transparent;color:#fff;font-weight:600;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#171717}
-.big{font-size:34px;font-weight:700;line-height:1.05}
-.row{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin:20px 0 6px;color:#cfcac0}
-.row b{color:#fff;font-size:16px}
-input[type=range]{width:100%;accent-color:#e3c878;height:28px}
-.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
-.res div{border:1px solid #333;border-radius:10px;padding:12px}
-.res span{font-size:13px;color:#bdb6a2}.res b{display:block;font-size:19px;color:var(--gold)}
-.calc .small{color:#9d9a92;margin:14px 0 0}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:13px 0;border-top:1px solid #2f2f2f}
+.ln b{font-size:15px}.ln span{grid-column:1/-1;font-size:13px;color:#a9a59b}
+.ln strong{font-size:16px;white-space:nowrap}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:6px 10px;flex-wrap:wrap;border-top:2px solid var(--gold);padding-top:16px;margin-top:4px}
+.sum span{font-size:15px;color:#cfcac0}.sum b{font-size:28px;color:var(--gold);line-height:1.1}
+.cost .small{color:#9d9a92;margin:12px 0 0}
+.pay div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.pay div div{display:block;padding:0;border:0}
+.pay i{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#171717;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.pay b{color:var(--ink);font-size:15px}.pay span{display:block;font-size:13px;color:var(--mute)}.pay strong{color:var(--ink);white-space:nowrap}
 </style>
+<section class="w" id="calc">
+  <div class="cost">
+    <div class="eye">Итоговая стоимость</div>
+    <h2>Сколько вы заплатите на самом деле</h2>
+    <div class="seg" id="cur"><button aria-pressed="true" data-c="THB">฿ бат</button><button aria-pressed="false" data-c="USD">$ доллар</button><button aria-pressed="false" data-c="RUB">₽ рубль</button></div>
+    <div id="lines"></div>
+    <div class="sum"><span>Итого при покупке</span><b id="sumV"></b></div>
+    <p class="small" id="sumN"></p>
+    <p class="small">Это оценка, а не счёт. Регистрационный сбор считается от оценочной стоимости и обычно выходит меньше. По данным агентств, мебель входит в цену — подтвердим для C304. Рубли и доллары — по курсу из презентации.</p>
+  </div>
+  <h2 style="margin-top:28px;font-size:22px">Как платить</h2>
+  <div class="pay" id="pay"></div>
+  <p class="small mute" style="margin-top:10px">Типовой график застройщика. Дом почти готов, поэтому этапы для C304 пройдут быстрее — точный график пришлём с заявкой.</p>
+</section>
+
+
 <style>
 .rent{border:1px solid var(--line);border-radius:14px;padding:22px 18px}
 .rent .row{color:var(--mute)}.rent .row b{color:var(--ink)}
@@ -246,8 +315,8 @@ input[type=range]{width:100%;accent-color:#e3c878;height:28px}
 </style>
 <section class="w" id="rent">
   <div class="rent">
-    <div class="eye">Инвестиция</div>
-    <h2>Сколько может приносить долгосрочная аренда</h2>
+    <div class="eye">Доход</div>
+    <h2>А если сдавать, пока вас нет</h2>
     <div class="row"><span>Аренда в месяц</span><b id="rateV"></b></div>
     <input type="range" id="rate" min="15000" max="45000" step="1000" value="27000" aria-label="Ставка аренды в месяц">
     <div class="row"><span>Месяцев в аренде за год</span><b id="occV"></b></div>
@@ -257,50 +326,7 @@ input[type=range]{width:100%;accent-color:#e3c878;height:28px}
   </div>
 </section>
 
-<section class="w" id="calc">
-  <div class="calc">
-    <div class="eye">Калькулятор</div>
-    <h2>Сколько это стоит</h2>
-    <div class="seg" id="cur"><button aria-pressed="true" data-c="THB">฿ бат</button><button aria-pressed="false" data-c="USD">$ доллар</button><button aria-pressed="false" data-c="RUB">₽ рубль</button></div>
-    <div class="big" id="total"></div>
-    <div style="font-size:14px;color:#bdb6a2" id="m2"></div>
-    <div class="row"><span>Первый взнос</span><b id="dpL"></b></div>
-    <input type="range" id="dp" min="10" max="100" step="5" value="30" aria-label="Первый взнос, %">
-    <div class="row"><span>Срок рассрочки</span><b id="mL"></b></div>
-    <input type="range" id="mo" min="6" max="36" step="6" value="18" aria-label="Срок, месяцев">
-    <div class="res"><div><span>Взнос сейчас</span><b id="dpV"></b></div><div><span>В месяц</span><b id="mV"></b></div></div>
-    <p class="small">Пример расчёта без процентов. Точные условия рассрочки от застройщика уточнит менеджер. Рубли и доллары — по курсу из презентации.</p>
-  </div>
-</section>
 
-<style>
-.rawai{position:relative;border-radius:14px;overflow:hidden;color:#fff}
-.rawai img{aspect-ratio:4/5;object-fit:cover}
-.rawai div{position:absolute;inset:auto 0 0 0;padding:22px 18px;background:linear-gradient(180deg,transparent,rgba(10,10,10,.85) 40%)}
-.rawai h2{color:#fff;margin-bottom:8px}
-</style>
-<style>
-details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px;padding:10px 0;font-weight:600;color:var(--ink)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#171717;display:grid;place-items:center;font-size:18px}
-details[open] summary::after{content:"–"}
-details p{color:var(--mute);font-size:15px;padding-bottom:6px}
-</style>
-<section class="w" id="faq">
-  <div class="eye">Вопросы</div>
-  <h2>Что спрашивают перед покупкой</h2>
-  <details open><summary>Может ли иностранец купить квартиру?</summary><p>Да. По тайскому закону о кондоминиумах иностранцам может принадлежать до 49% площади проекта. Квартира оформляется в собственность (freehold) или в долгосрочную аренду (leasehold) — это зависит от свободной квоты на момент брони. Форму для C304 менеджер подтвердит документами.</p></details>
-  <details><summary>Как проходит покупка?</summary><p>Показ вживую или по видео, затем депозит при бронировании, платёж при подписании договора, платежи по этапам стройки и финальный платёж при передаче квартиры. Точные суммы и сроки фиксируются в договоре.</p></details>
-  <details><summary>Можно ли сдавать квартиру?</summary><p>Аренду на срок от 30 дней можно оформить обычным договором. Посуточная сдача в Таиланде считается отельной деятельностью и требует лицензии, поэтому сценарий аренды лучше обсудить заранее.</p></details>
-  <details><summary>Когда сдаётся комплекс?</summary><p>Ориентир — I квартал 2027 года. По открытым данным на ноябрь 2026 года общая готовность комплекса около 78%. Актуальную дату сдачи подтвердит менеджер.</p></details>
-  <details><summary>Можно ли купить, не прилетая?</summary><p>Показ и консультация проходят по видеосвязи. Какие шаги сделки можно пройти дистанционно, менеджер расскажет под вашу ситуацию.</p></details>
-</section>
-
-<section class="w" id="rawai">
-  <div class="rawai"><img src="img/rawai.webp" alt="Лодки у берега на Раваи" loading="lazy">
-    <div><h2>Приезжайте на Раваи</h2><p style="margin:0">Спокойный юг острова, рыбный рынок и рестораны у моря. С выбором нового дома мы поможем.</p></div></div>
-</section>
 
 <style>
 .form{background:var(--soft);border-radius:14px;padding:24px 18px}
@@ -398,26 +424,23 @@ const $=id=>document.getElementById(id);
 try{const tg=window.Telegram&&Telegram.WebApp;if(tg&&tg.initData!==undefined){tg.ready();tg.expand()}}catch(_){}
 const fmt=(n,c)=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ')+S[c];
 
-const perks=[['Лагуна, бассейн 50 м и джакузи','M3 17c2 0 2-1.5 4-1.5S9 17 11 17s2-1.5 4-1.5 2 1.5 4 1.5M3 21c2 0 2-1.5 4-1.5S9 21 11 21s2-1.5 4-1.5 2 1.5 4 1.5M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 8h8M8 11h8'],
-['Детская водная зона','M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM5 21c0-4 3-7 7-7s7 3 7 7'],
-['Тропические зоны отдыха','M12 21V10M12 10C9 6 5 6 3 8M12 10c3-4 7-4 9-2M12 10c-1-4-4-6-7-6M12 10c1-4 4-6 7-6'],
-['Пляж в 400 метрах','M3 20h18M5 16c3-3 11-3 14 0M12 4v4M5.6 6.6l2.1 2.1M18.4 6.6l-2.1 2.1'],
-['Рыбный рынок и рестораны у моря','M3 12c3-5 10-5 14 0-4 5-11 5-14 0zM17 12l4-3v6zM8 11h.01'],
-['Международные школы поблизости','M3 9l9-5 9 5-9 5zM7 11v5c3 2 7 2 10 0v-5']];
-$('perks').innerHTML=perks.map(([t,d])=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${t}</li>`).join('');
 
-function calc(){
-  const p=P[cur], dp=+$('dp').value, mo=+$('mo').value;
-  $('total').textContent=fmt(p,cur);
-  $('m2').textContent=fmt(p/A,cur)+' за м²';
-  $('dpL').textContent=dp+'%';
-  $('mL').textContent=dp>=100?'—':mo+' мес.';
-  $('dpV').textContent=fmt(p*dp/100,cur);
-  $('mV').textContent=dp>=100?'—':fmt(p*(100-dp)/100/mo,cur);
-}
+
+const K={THB:1,USD:P.USD/P.THB,RUB:P.RUB/P.THB};
+const costs=[['Квартира C304','43 м², 3 этаж, вид на лагуну',P.THB],
+ ['Регистрация сделки','около 1% от цены, платится один раз',P.THB*.01],
+ ['Фонд капремонта','850 ฿ за м², платится один раз',850*A],
+ ['Обслуживание за первый год','85 ฿ за м² в месяц, часто вносят вперёд',85*A*12]];
+const total=costs.reduce((s,c)=>s+c[2],0);
+const plan=[['Бронь','снимает квартиру с продажи',100000],['Договор','25% при подписании',P.THB*.25],['Пока идёт стройка','50% частями',P.THB*.5],['Ключи','25% при передаче квартиры',P.THB*.25]];
+function calc(){const k=K[cur];
+  $('lines').innerHTML=costs.map(([t,d,v])=>`<div class="ln"><b>${t}</b><strong>${fmt(v*k,cur)}</strong><span>${d}</span></div>`).join('');
+  $('sumV').textContent='≈ '+fmt(Math.round(total*k/1000)*1000,cur);
+  $('sumN').textContent='Сверху к цене квартиры — около '+fmt((total-P.THB)*k,cur)+', это '+((total/P.THB-1)*100).toFixed(1).replace('.',',')+'%. Дальше — '+fmt(85*A*k,cur)+' в месяц за обслуживание плюс свет и вода по счётчикам.';
+  $('pay').innerHTML=plan.map(([t,d,v],i)=>`<div><i>${i+1}</i><div><b>${t}</b><span>${d}</span></div><strong>${fmt(v*k,cur)}</strong></div>`).join('')}
 $('cur').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;
-  for(const x of $('cur').children)x.setAttribute('aria-pressed',x===b);calc()});
-$('dp').addEventListener('input',calc);$('mo').addEventListener('input',calc);calc();
+  for(const x of $('cur').children)x.setAttribute('aria-pressed',x===b);calc()});calc();
+
 
 const g=$('gal'),step=d=>g.scrollBy({left:d*g.clientWidth*.88,behavior:'smooth'});
 $('gp').onclick=()=>step(-1);$('gn').onclick=()=>step(1);
@@ -432,7 +455,7 @@ $('f').addEventListener('submit',e=>{
   const nm=$('nm').value.trim(), ph=$('ph').value.trim();
   if(!nm||ph.length<4){$('er').textContent='Укажите имя и телефон или Telegram';return}
   $('er').textContent='';
-  const t=`Здравствуйте! Интересует Title Adora, юнит C304 (43 м², 3 этаж, 5 375 000 ฿).\nИмя: ${nm}\nКонтакт: ${ph}\nЦель: ${pick('goal')}\nПросмотр: ${pick('fmt')}\nРасчёт: взнос ${$('dp').value}%, ${$('mo').value} мес.\nПрислать: ${[...document.querySelectorAll('#pk [aria-pressed=true] span')].map(s=>s.firstChild.textContent.trim()).join('; ')||'—'}${want?'\nЗапрос: '+want:''}`;
+  const t=`Здравствуйте! Интересует Title Adora, юнит C304 (43 м², 3 этаж, 5 375 000 ฿).\nИмя: ${nm}\nКонтакт: ${ph}\nЦель: ${pick('goal')}\nПросмотр: ${pick('fmt')}\nПрислать: ${[...document.querySelectorAll('#pk [aria-pressed=true] span')].map(s=>s.firstChild.textContent.trim()).join('; ')||'—'}${want?'\nЗапрос: '+want:''}`;
   $('msg').value=t;
   const q=encodeURIComponent(t);
   if(TG)$('tg').href=`https://t.me/${TG}?text=${q}`;else $('tg').style.display='none';
@@ -487,9 +510,7 @@ const zones=[['Лагуна','Бассейн‑лагуна во всю длин
  ['Детская зона','Fun Pool Seascape: водная площадка с горкой, фонтанами и мелководьем.'],
  ['Островок и джакузи','Островок отдыха посреди лагуны, джакузи и лежаки, установленные прямо в воде.'],
  ['Sky Pool','Бассейн и бар на крыше клубного корпуса.'],
- ['Велнес','Велнес‑бассейн, парные и тренажёрный зал.'],
- ['У воды','Терраса с шезлонгами, арочный тоннель над водой и подвесные качели.'],
- ['Ещё','Коворкинг с переговорными, закрытый сад и беговая дорожка 450 м вокруг комплекса.']];
+ ['У воды','Терраса с шезлонгами, арочный тоннель над водой и подвесные качели.']];
 $('zs').innerHTML=zones.map(([t],i)=>`<button type="button" aria-pressed="${!i}">${t}</button>`).join('');
 const zb=[...$('zs').children],zone=i=>{zb.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('zt').textContent=zones[i][0];$('zx').textContent=zones[i][1]};
 zb.forEach((b,i)=>b.onclick=()=>zone(i));zone(0);
