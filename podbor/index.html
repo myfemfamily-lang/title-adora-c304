@@ -149,6 +149,60 @@ a{color:inherit}
 .done h2{font-size:27px;font-weight:700}
 .done p{color:rgba(255,255,255,.78);margin-bottom:12px}
 .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border:1px solid var(--gold);padding:10px 16px;border-radius:6px;font-size:14px;z-index:40;display:none}
+
+/* ===== Доработки по ТЗ ===== */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:12.5px;font-weight:600;padding:7px 10px;border-radius:99px;background:#fff;border:1px solid #D9DBD5;color:var(--text);min-height:34px}
+.chips button:after{content:" ✎";color:var(--muted)}
+.rlist{display:flex;flex-direction:column;gap:12px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.meta div{background:var(--paper);border-radius:8px;padding:7px 10px;font-size:13px;font-weight:600;line-height:1.3}
+.meta span{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:8px}
+.diff{display:inline-block;margin-top:8px;background:#FFF3D6;color:#6B4E00;border-radius:6px;padding:6px 10px;font-size:13px;font-weight:700}
+.fav{position:absolute;right:10px;top:10px;min-height:36px;padding:0 12px;border-radius:99px;background:rgba(23,33,29,.72);color:#fff;font-size:12.5px;font-weight:700}
+.fav.on{background:var(--gold);color:#171B18}
+.tabs3{display:flex;gap:6px}
+.tabs3 button{flex:1;min-height:42px;border-radius:6px;border:1px solid #D9DBD5;background:#fff;font-size:13px;font-weight:700}
+.tabs3 button.sel{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+.sec{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.sec h3{font-size:18px;font-weight:700}
+.sec p{font-size:14px;color:var(--muted)}
+.infobox{background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.infobox b{font-size:16px}.infobox span{font-size:14px;color:var(--muted);line-height:1.45}
+.linkbtn{font-size:14px;font-weight:700;color:var(--forest);text-decoration:underline;padding:10px 0;text-align:left}
+.cmpbar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));font-size:14px;font-weight:600}
+.cmpbar[hidden]{display:none}
+.cmpbar .btn{width:auto;padding:0 18px}
+body.hascmp .res{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.acts{display:grid;gap:8px;margin-top:6px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctable{width:100%;border-collapse:collapse;font-size:13px}
+.ctable th,.ctable td{padding:9px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.ctable th{font-weight:500;color:var(--muted);width:26%}
+.ctable thead td{font-weight:700;font-size:14px;border-top:0}
+.cscroll{overflow-x:auto}
+.blk{border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:16px;margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.blk-h b{display:block;font-size:16px}.blk-h span{font-size:13.5px;color:rgba(255,255,255,.72)}
+.flabel{font-size:13px;color:rgba(255,255,255,.8);margin-top:4px;display:block}
+.ferr{font-size:13px;color:#FFB4A8;min-height:18px}
+.fnote{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:6px}
+.field.bad{border-color:#FFB4A8}
+select.field{appearance:none;background:rgba(255,255,255,.06)}
+select.field option{color:#000}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.contact .when{margin:0}
+.contact .legal a{color:var(--gold)}
+.bud{display:flex;flex-direction:column;gap:14px}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg3 button{min-height:44px;border-radius:6px;border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:14px}
+.seg3 button.sel{background:var(--gold);border-color:var(--gold);color:#171B18}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pre button{min-height:50px;border-radius:6px;border:1px solid rgba(255,255,255,.22);font-size:15px;font-weight:500;padding:6px}
+.pre button.sel{background:var(--gold);border-color:var(--gold);color:#171B18;font-weight:700}
+.pre .wide{grid-column:1/-1}
+.reasons{display:flex;flex-wrap:wrap;gap:8px}
+.reasons button{padding:10px 12px;border-radius:99px;border:1px solid #D9DBD5;background:#fff;font-size:13.5px;font-weight:600;min-height:42px}
 </style>
 </head>
 <body>
@@ -160,17 +214,18 @@ a{color:inherit}
     <div class="top"><span class="logo">Royal<br>Property</span><span>Пхукет и Паттайя</span></div>
     <div class="body">
       <div class="eyebrow">Подбор за 1 минуту</div>
-      <h1>Подберу квартиру или виллу в Таиланде под ваш бюджет</h1>
-      <p>Шесть вопросов, и я покажу проекты, которые подходят под вас.</p>
+      <h1>Подберу квартиру или виллу в Таиланде: купить или снять</h1>
+      <p>Несколько вопросов, и я покажу только те комплексы, которые подходят под ваш запрос.</p>
       <button class="btn gold" id="bar-btn">Начать подбор</button>
+      <button class="btn outline-light" id="btn-resume" hidden>Вернуться к моей подборке</button>
       <div class="agent">
         <div class="avatar" id="avatar">СК</div>
         <div><b>Сергей Коновалов</b><span>Руководитель направления Пхукет, в Таиланде с 2013 года</span></div>
       </div>
       <div class="checks">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="#F4E1A7" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Цены застройщиков</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#F4E1A7" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Покупка</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#F4E1A7" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Аренда от месяца</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="#F4E1A7" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Удалённая сделка</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="#F4E1A7" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Рассрочка</span>
       </div>
     </div>
   </section>
@@ -191,349 +246,671 @@ a{color:inherit}
       <button class="back" id="rback" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="#202420" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <div style="flex:1"></div>
     </div>
-    <div class="eyebrow dark">Ваша подборка</div>
+    <div class="eyebrow dark" id="res-eye">Ваша подборка</div>
+    <div class="chips" id="res-chips"></div>
     <h2 id="res-title"></h2>
     <p class="sub" id="res-sub"></p>
-    <div id="res-list" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div id="res-tabs"></div>
+    <div id="res-list" class="rlist"></div>
+    <div id="res-near"></div>
     <div id="res-more"></div>
   </section>
 
   <!-- Связь -->
   <section class="screen contact" id="s-contact">
     <div class="qtop"><button class="back" id="cback" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button></div>
-    <div class="eyebrow">Полная подборка</div>
+    <div class="eyebrow" id="c-eye">Запрос Сергею</div>
     <h2 id="c-title"></h2>
     <p class="lead" id="c-lead"></p>
-    <ul class="perks">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F4E1A7" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Планировки и актуальное наличие</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F4E1A7" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Закрытые предложения и скидки застройщиков</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#F4E1A7" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Расчёт доходности и график платежей</li>
-    </ul>
-    <div class="ch">
-      <button class="btn gold" id="btn-contact" hidden></button>
-      <button class="btn gold" id="btn-tg">Написать Сергею в Telegram</button>
-      <button class="btn outline-light" id="btn-wa">Написать в WhatsApp</button>
+    <ul class="perks" id="c-perks"></ul>
+
+    <div class="blk">
+      <div class="blk-h"><b>Напишите Сергею сами</b><span>Откроется чат с готовым сообщением. Номер телефона не нужен.</span></div>
+      <div class="ch">
+        <button class="btn gold" id="btn-tg">Написать в Telegram</button>
+        <button class="btn outline-light" id="btn-wa">Написать в WhatsApp</button>
+      </div>
     </div>
-    <div class="or">или оставьте номер</div>
-    <label for="phone" style="position:absolute;left:-9999px">Телефон</label>
-    <input class="field" id="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" autocomplete="tel">
-    <div class="when" id="when"><button data-v="Telegram" class="sel">Telegram</button><button data-v="WhatsApp">WhatsApp</button><button data-v="Звонок">Звонок</button></div>
-    <button class="btn outline-light" id="btn-phone">Получить подборку</button>
-    <p class="legal">Нажимая кнопку, вы соглашаетесь на обработку персональных данных для ответа на запрос.</p>
+
+    <div class="blk">
+      <div class="blk-h"><b>Или оставьте контакт</b><span>Сергей свяжется с вами сам. Как удобнее?</span></div>
+      <div class="when" id="when"><button data-v="Telegram" class="sel">Telegram</button><button data-v="WhatsApp">WhatsApp</button><button data-v="Звонок">Звонок</button></div>
+      <label for="phone" class="flabel" id="phone-l">Ваш номер в Telegram</label>
+      <input class="field" id="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" autocomplete="tel" aria-describedby="phone-e">
+      <div class="ferr" id="phone-e" role="alert"></div>
+      <div id="call-time" hidden>
+        <label class="flabel" for="ctime">Когда удобно принять звонок</label>
+        <select class="field" id="ctime"><option>В ближайшее время</option><option>Утром, 9:00–12:00</option><option>Днём, 12:00–17:00</option><option>Вечером, 17:00–20:00</option></select>
+        <div class="fnote" id="tz"></div>
+      </div>
+      <button class="btn outline-light" id="btn-phone" disabled>Жду сообщение в Telegram</button>
+      <p class="legal" id="c-legal"></p>
+    </div>
   </section>
 
   <!-- Готово -->
   <section class="screen done" id="s-done">
     <div class="mark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#171B18" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
     <h2>Остался один шаг</h2>
-    <p>Мы открыли чат с Сергеем и подготовили сообщение. Нажмите «Отправить» — он ответит и пришлёт полную подборку с планировками (ежедневно 9:00–20:00 по Таиланду).</p>
+    <p id="done-p"></p>
     <button class="btn outline-light" id="btn-again">Вернуться к подборке</button>
   </section>
 </div>
 
-<div class="bar hide" id="bar"></div>
+<div class="cmpbar" id="cmpbar" hidden><span id="cmp-n"></span><button class="btn gold sm" id="cmp-open">Сравнить</button></div>
 <div class="sheet-bg" id="sheet-bg"></div>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"></div>
-<div id="fatal" style="display:none;position:fixed;left:16px;right:16px;top:16px;z-index:50;background:#F4E1A7;color:#171B18;padding:14px;border-radius:6px;font:600 14px Arial,sans-serif"></div>
 
 <script src="catalog.js"></script>
 <script>
 /* ================= CONFIG ================= */
 const CFG = {
-  api: '',                                   // тот же домен, что и мини-апп (сервер бота)
   manager_tg: 'royalproperty_phuket',
   manager_wa: '66809308888',
+  bot: 'iuhiuhiuhiuhiuhiuhbot', app: 'property',      // для ссылок «поделиться»
   photo: 'https://royal-property.pro/upload/resize_cache/iblock/a60/800_800_0/xensypmkj93rd03wc7ir98cvwlt4003i.webp',
   hero: 'https://royal-property.pro/upload/resize_cache/iblock/7ee/1920_1080_0/6iqxmtf0ln5vd1w1mdppotgei53uihls.webp',
   thb_per_usd: 33.864, rub_per_usd: 82.51,
-  show_top: 3
+  page: 3,                       // сколько карточек показывать за раз
+  near_budget: 1.25,             // «почти подходит»: до +25% к бюджету
+  // Готовым считаем только то, что в каталоге помечено как готовое, либо сдано до этого года включительно.
+  // Год НЕ сдвигается сам 1 января: объект попадает в готовые, когда отдел продаж подтвердил выдачу ключей.
+  ready_until_year: 2025,
+  keys_confirmed: [],            // id комплексов со сдачей в 2026+, где ключи уже выдают: ['the-title-vivi', ...]
+  policy_url: ''                 // ссылка на условия обработки данных
 };
 const TW = window.Telegram && Telegram.WebApp;
-const tg = TW && TW.initData ? TW : null;   // с initData — внутри Telegram, можно слать заявки
+const tg = TW && TW.initData ? TW : null;
 if (tg) { tg.ready(); tg.expand(); paint('#17211D'); }
 function paint(c){ try{ tg.setHeaderColor(c); tg.setBackgroundColor(c); tg.setBottomBarColor&&tg.setBottomBarColor(c); }catch(e){} }
-const startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('src') || '';
-
-/* ================= DATA ================= */
-let CATALOG = window.CATALOG || [];
-async function loadCatalog(){
-  if (CATALOG.length) return;
-  try { const r = await fetch(CFG.api + '/api/catalog'); CATALOG = await r.json(); } catch(e) { CATALOG = []; }
-}
+const startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('startapp') || new URLSearchParams(location.search).get('src') || '';
+const CATALOG = window.CATALOG || [];
+const NOW = new Date(), Y = NOW.getFullYear();
 
 /* ================= STATE ================= */
-const S = { a:{}, step:0, results:[], viewed:[], when:'Telegram', trigger:'' };
+const S = { a:{}, step:0, edit:false, when:'Telegram', view:{}, fav:[], viewed:[], mode:'quiz', entry:null };
 const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => n==null ? '' : Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ');
-function track(ev, data){ return; if(!tg) return; fetch(CFG.api+'/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData,event:ev,data:data||{},src:startParam})}).catch(()=>{}); }
 function haptic(t){ try{ tg && tg.HapticFeedback.impactOccurred(t||'light') }catch(e){} }
-function toast(t){ const el=$('toast'); el.textContent=t; el.style.display='block'; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display='none',2200); }
+function toast(t){ const el=$('toast'); el.textContent=t; el.style.display='block'; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display='none',2400); }
+function plural(n,a,b,c){ n=Math.abs(n)%100; const m=n%10; if(n>10&&n<20) return c; if(m>1&&m<5) return b; if(m===1) return a; return c; }
+function save(){ try{ localStorage.setItem('podbor', JSON.stringify({a:S.a, fav:S.fav})); }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem('podbor')||'null'); if(d){ S.a=d.a||{}; S.fav=(d.fav||[]).filter(id=>byId(id)); } }catch(e){} }
+const byId = id => CATALOG.find(p=>p.id===id);
 
-/* ================= QUIZ ================= */
-const BUY_BUDGETS = [
-  {v:[0,100000], t:'до $100 000', s:'≈ до 3,4 млн ฿'},
-  {v:[100000,200000], t:'$100 000 – 200 000', s:'≈ 3,4 – 6,8 млн ฿'},
-  {v:[200000,500000], t:'$200 000 – 500 000', s:'≈ 6,8 – 17 млн ฿'},
-  {v:[500000,1000000], t:'$500 000 – 1 млн', s:'виллы и премиум'},
-  {v:[1000000,1e9], t:'более $1 млн', s:'эксклюзивные резиденции'},
-];
-const RENT_BUDGETS = [
-  {v:[0,20000], t:'до 20 000 ฿ / мес', s:'≈ до $590'},
-  {v:[20000,50000], t:'20 000 – 50 000 ฿ / мес', s:'≈ $590 – 1 480'},
-  {v:[50000,1e9], t:'от 50 000 ฿ / мес', s:'виллы и премиум'},
-];
+/* ================= ДЕНЬГИ ================= */
+const SIGN = {USD:'$', THB:'฿', RUB:'₽'};
+const toUSD = (v,c) => c==='THB' ? v/CFG.thb_per_usd : c==='RUB' ? v/CFG.rub_per_usd : v;
+const fromUSD = (v,c) => c==='THB' ? v*CFG.thb_per_usd : c==='RUB' ? v*CFG.rub_per_usd : v;
+const money = (usd,c) => fmt(fromUSD(usd,c))+' '+SIGN[c];
+const short = (v,c) => (v>=1e6 ? String(Math.round(v/1e5)/10).replace('.',',')+' млн' : v>=1000 ? fmt(v/1000)+' тыс.' : fmt(v))+' '+SIGN[c];
+const PRE = {
+  buy:  {USD:[100000,150000,200000,300000,500000,1000000], THB:[3500000,5000000,7000000,10000000,17000000,35000000], RUB:[8000000,12000000,16000000,25000000,40000000,80000000]},
+  rent: {THB:[20000,30000,50000,80000,120000,200000], USD:[600,900,1500,2500,3500,6000], RUB:[50000,75000,120000,200000,300000,500000]}
+};
+const isRent = () => S.mode==='entry' ? !!(S.entry && !S.entry.usd && S.entry.rent_thb) : S.a.goal==='rent';
+const cur = () => S.a.cur || (isRent() ? 'THB' : 'USD');
+const maxUSD = () => S.a.max==null ? Infinity : toUSD(S.a.max, cur());
+const priceUSD = p => isRent() ? p.rent_thb/CFG.thb_per_usd : p.usd;
+
+/* ================= АНКЕТА ================= */
+const GOALS = {life:'Для жизни', invest:'Под сдачу', both:'Жить и сдавать', resale:'Перепродажа', rent:'Снять'};
+const CITY = {phuket:'Пхукет', pattaya:'Паттайя', both:'Оба курорта'};
+const OTHER = {phuket:'pattaya', pattaya:'phuket'};
+const BEDS = {'0':'Студия', '1':'1 спальня', '2':'2 спальни', '3':'3 и больше', any:'Любое число спален'};
 function steps(){
-  const rent = S.a.goal === 'rent';
-  const list = [
-    {k:'goal', q:'Для чего вам недвижимость?', h:'От цели зависит, какие проекты я покажу первыми', opts:[
-      {v:'life', ic:'🏡', t:'Для жизни', s:'переезд или зимовка'},
-      {v:'invest', ic:'📈', t:'Инвестиция под аренду', s:'пассивный доход, гарантированная доходность'},
-      {v:'resale', ic:'💰', t:'Перепродажа', s:'купить на старте, продать при сдаче'},
-      {v:'rent', ic:'🔑', t:'Снять в аренду', s:'долгосрочно, от месяца'},
-    ]},
-    {k:'city', q:'Где смотрим?', h:'Мы работаем на обоих курортах', cls:'two', opts:[
-      {v:'phuket', ic:'🏝️', t:'Пхукет', s:'пляжи, природа, премиум'},
-      {v:'pattaya', ic:'🌆', t:'Паттайя', s:'город, инфраструктура, цены ниже'},
-      {v:'any', ic:'🤷', t:'Пока не решил', s:'покажите оба'},
-    ]},
-    {k:'type', q:'Какой формат интересен?', cls:'two', opts:[
-      {v:'apt', ic:'🏢', t:'Апартаменты', s:'кондо с бассейном и сервисом'},
-      {v:'villa', ic:'🏖️', t:'Вилла', s:'свой дом и бассейн'},
-      {v:'any', ic:'✨', t:'Не важно', s:'покажите лучшее'},
-    ]},
-    {k:'budget', q: rent ? 'Бюджет на аренду в месяц?' : 'Какой бюджет рассматриваете?', h: rent ? '' : 'Можно в рассрочку — от 30% на старте', opts:(rent?RENT_BUDGETS:BUY_BUDGETS).map((b,i)=>({v:i, ic: ['💵','💵','💰','💎','👑'][i], t:b.t, s:b.s}))},
-    {k:'beds', q:'Сколько спален нужно?', cls:'two', opts:[
-      {v:'s1', ic:'🛏️', t:'Студия или 1', s:'для себя / пары'},
-      {v:'2', ic:'🛏️🛏️', t:'2 спальни', s:'семья, гости'},
-      {v:'3', ic:'🏠', t:'3 и больше', s:'большая семья'},
-      {v:'any', ic:'✨', t:'Не важно', s:''},
-    ]},
-  ];
-  if (!rent) list.push({k:'ready', q:'Когда хотите заехать или начать сдавать?', opts:[
-    {v:'now', ic:'🗝️', t:'Сразу — готовое жильё', s:'вторичный рынок и сданные проекты'},
-    {v:'build', ic:'🏗️', t:'Готов подождать 1–3 года', s:'цена ниже на 20–30%, рассрочка'},
-    {v:'any', ic:'✨', t:'Не важно', s:''},
-  ]});
-  return list;
+  const a = S.a, rent = a.goal==='rent', L = [];
+  L.push({k:'goal', l:'Цель', q:'Что вы хотите сделать?', h:'От цели зависят вопросы и то, что я покажу', opts:[
+    {v:'life', t:'Купить для жизни', s:'переезд или зимовка'},
+    {v:'invest', t:'Купить под сдачу', s:'доход от аренды'},
+    {v:'both', t:'Жить и сдавать', s:'часть года сами, остальное сдаём'},
+    {v:'resale', t:'Купить для перепродажи', s:'вход на стройке, выход дороже'},
+    {v:'rent', t:'Снять в аренду', s:'от месяца'}]});
+  L.push({k:'city', l:'Курорт', q:'Где смотрим?', h:'Покажу только выбранный курорт', opts:[
+    {v:'phuket', t:'Пхукет', s:'пляжи, природа'},
+    {v:'pattaya', t:'Паттайя', s:'город, цены ниже'},
+    {v:'both', t:'Оба курорта', s:'сравню варианты'}]});
+  L.push({k:'type', l:'Формат', q:'Какой формат интересен?', opts:[
+    {v:'apt', t:'Квартира', s:'кондо с бассейном'},
+    {v:'villa', t:'Вилла', s:'свой дом'},
+    {v:'any', t:'Не важно', s:''}]});
+  if (!rent) L.push({k:'pay', l:'Оплата', q:'Как планируете платить?', h:'От этого зависит, какой бюджет считать', opts:[
+    {v:'full', t:'Сразу всю сумму', s:''},
+    {v:'inst', t:'В рассрочку', s:'часть сейчас, остальное по графику'},
+    {v:'any', t:'Пока не знаю', s:''}]});
+  L.push({k:'max', l:'Бюджет', type:'money', kind: rent?'rent':'buy',
+    q: rent ? 'Сколько максимум в месяц?' : (a.pay==='inst' ? 'Полная стоимость — до какой суммы?' : 'Какой у вас максимум?'),
+    h: rent ? 'Покажу варианты не дороже этой суммы' : (a.pay==='inst' ? 'Это цена всей квартиры. Первый взнос спрошу отдельно' : 'Покажу варианты не дороже этой суммы')});
+  if (!rent && a.pay==='inst') L.push({k:'up', l:'Первый взнос', type:'money', kind:'up', q:'Сколько готовы внести сразу?', h:'Остальное — по графику застройщика'});
+  const bo = [{v:'0', t:'Студия', s:''},{v:'1', t:'1 спальня', s:''},{v:'2', t:'2 спальни', s:''},{v:'3', t:'3 и больше', s:''},{v:'any', t:'Не важно', s:''}];
+  L.push({k:'beds', l:'Спальни', q:'Сколько спален нужно?', opts: a.type==='villa' ? bo.slice(1) : bo});
+  if (rent){
+    L.push({k:'rwhen', l:'Заезд', q:'Когда хотите заехать?', h:'Ставка аренды зависит от дат', opts:[
+      {v:'В этом месяце', t:'В этом месяце', s:''},{v:'Через 1–3 месяца', t:'Через 1–3 месяца', s:''},{v:'Позже', t:'Позже', s:''},{v:'Пока не знаю', t:'Пока не знаю', s:''}]});
+    L.push({k:'rterm', l:'Срок', q:'На какой срок?', opts:[
+      {v:'1–3 месяца', t:'1–3 месяца', s:''},{v:'3–6 месяцев', t:'3–6 месяцев', s:''},{v:'6–12 месяцев', t:'6–12 месяцев', s:''},{v:'Год и дольше', t:'Год и дольше', s:''}]});
+  } else if (a.goal==='resale'){
+    L.push({k:'stage', l:'Этап', q:'На каком этапе стройки покупаем?', h:'Чем раньше, тем ниже цена и дольше ждать', opts:[
+      {v:'early', t:'На старте', s:'до сдачи 2 года и больше'},{v:'mid', t:'Ближе к сдаче', s:'до сдачи меньше 2 лет'},{v:'any', t:'Не важно', s:''}]});
+    L.push({k:'sell', l:'Продажа', q:'Когда планируете продать?', opts:[
+      {v:'К сдаче дома', t:'К сдаче дома', s:''},{v:'Через 1–2 года после сдачи', t:'Через 1–2 года после сдачи', s:''},{v:'Пока не знаю', t:'Пока не знаю', s:''}]});
+  } else {
+    const what = a.goal==='invest' ? 'начать сдавать' : a.goal==='both' ? 'заехать или начать сдавать' : 'заехать';
+    L.push({k:'ready', l:'Сроки', q:`Когда хотите ${what}?`, opts:[
+      {v:'now', t:'Сразу', s:'только готовое жильё'},
+      {v:'h6', t:'В течение полугода', s:''},
+      {v:'y1', t:'В течение года', s:''},
+      {v:'y3', t:'Готовы ждать 1–3 года', s:'строящиеся, цена ниже'},
+      {v:'any', t:'Не важно', s:''}]});
+    if (a.goal==='both') L.push({k:'months', l:'Ваши месяцы', q:'Когда будете приезжать сами?', h:'В остальное время квартиру можно сдавать', opts:[
+      {v:'Зимой (ноябрь–март)', t:'Зимой', s:'ноябрь–март'},{v:'Летом', t:'Летом', s:''},{v:'По-разному', t:'По-разному', s:''}]});
+  }
+  return L;
 }
-const STEP_LABEL = {goal:'Цель', city:'Курорт', type:'Формат', budget:'Бюджет', beds:'Спальни', ready:'Сроки'};
+const BUY_KEYS = ['pay','max','up','cur','ready','months','stage','sell'], RENT_KEYS = ['max','cur','rwhen','rterm'];
+function setAnswer(k, v){
+  const a = S.a, before = a[k];
+  if (k==='goal' && before && before!==v){
+    // при смене цели сбрасываем ответы, которые к ней уже не относятся
+    const wasRent = before==='rent', nowRent = v==='rent';
+    if (wasRent!==nowRent) (wasRent?RENT_KEYS:BUY_KEYS).concat(['max','cur']).forEach(x=>delete a[x]);
+    ['ready','months','stage','sell'].forEach(x=>delete a[x]);
+  }
+  if (k==='pay' && v!=='inst') delete a.up;
+  if (k==='type' && v==='villa' && a.beds==='0') delete a.beds;
+  a[k] = v; S.view = {}; save();
+}
+const answered = st => st.k==='max' ? ('max' in S.a) : st.k==='up' ? ('up' in S.a) : S.a[st.k]!=null;
 function renderStep(){
-  const L = steps(), st = L[S.step];
-  $('pbar').style.width = ((S.step+1)/L.length*100)+'%';
-  $('pnum').textContent = (S.step+1)+' из '+L.length;
-  $('qbody').innerHTML = `<div class="eyebrow">${STEP_LABEL[st.k]}</div><h2>${st.q}</h2><p class="hint">${st.h||''}</p>
-    <div class="opts">${st.opts.map(o=>`<button class="opt ${S.a[st.k]===o.v?'sel':''}" data-v="${o.v}"><b>${o.t}</b>${o.s?`<small>${o.s}</small>`:''}</button>`).join('')}</div>`;
+  const L = steps(); if (S.step>=L.length) S.step=L.length-1;
+  const st = L[S.step];
+  // число вопросов показываем только после выбора цели; полоса — по пройденным шагам
+  $('pnum').textContent = S.a.goal ? (S.step+1)+' из '+L.length : '';
+  $('pbar').style.width = (S.a.goal ? S.step/L.length*100 : 0)+'%';
+  const head = `<div class="eyebrow">${st.l}</div><h2>${st.q}</h2><p class="hint">${st.h||''}</p>`;
+  if (st.type==='money') return renderMoney(st, head);
+  $('qbody').innerHTML = head + `<div class="opts">${st.opts.map(o=>`<button class="opt ${S.a[st.k]===o.v?'sel':''}" data-v="${esc(o.v)}"><b>${o.t}</b>${o.s?`<small>${o.s}</small>`:''}</button>`).join('')}</div>`;
   $('qbody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    const raw=b.dataset.v; S.a[st.k] = st.k==='budget' ? +raw : raw;
+    setAnswer(st.k, b.dataset.v);
     $('qbody').querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b)); haptic();
-    track('answer',{k:st.k,v:S.a[st.k]});
-    setTimeout(()=>{ if(S.step < steps().length-1){ S.step++; renderStep(); window.scrollTo(0,0);} else showResults(); },220);
+    setTimeout(next, 200);
   });
 }
-
-/* ================= MATCHING ================= */
-function score(p, a, budget, strict){
-  const rent = a.goal==='rent';
-  if (rent ? !p.rental || !p.rent_thb : !p.usd) return -1;
-  if (a.city && a.city!=='any' && p.city!==a.city) return -1;
-  if (a.type==='villa' && !p.villa) return -1;
-  if (a.type==='apt' && p.villa) return -1;
-  const price = rent ? p.rent_thb : p.usd;
-  const [lo,hi] = budget;
-  let s = 50;
-  if (strict){ if (price > hi*1.1 || price < lo*0.6) return -1; }
-  else { if (price > hi*1.35) return -1; }
-  // ближе к верхней границе бюджета — лучше (показываем максимум возможностей), но в бюджете
-  if (price <= hi) s += 20 * Math.min(1, price/Math.max(hi,1)); else s -= 15;
-  // спальни
-  if (a.beds && a.beds!=='any' && p.beds.length){
-    const want = a.beds==='s1' ? [0,1] : a.beds==='2' ? [2] : [3,4,5,6];
-    if (p.beds.some(b=>want.includes(b))) s += 15; else s -= 20;
-  }
-  // готовность
-  const ready = p.year===0 || (p.year && p.year<=2026) || p.resale;
-  const building = p.new && p.year && p.year>=2026;
-  if (a.ready==='now') s += ready ? 12 : -18;
-  if (a.ready==='build') s += building ? 12 : -8;
-  // цель
-  if (a.goal==='invest'){ if(p.grr) s+=18; if(p.installment) s+=6; if(p.new) s+=5; }
-  if (a.goal==='resale'){ if(building) s+=14; if(p.installment) s+=8; }
-  if (a.goal==='life'){ if(ready) s+=5; if(p.sea && p.sea<=1500) s+=5; if(p.features.some(f=>/Детская|Озелен|Безопас/.test(f))) s+=3; }
-  if (p.sea && p.sea<=1000) s += 4;
-  if (!p.img) s -= 10;
-  return s;
+function renderMoney(st, head){
+  const up = st.kind==='up', a = S.a, c = cur();
+  let pres = up ? null : PRE[st.kind][c];
+  if (up){ const m = a.max; pres = m ? [.3,.4,.5,.7].map(k=>Math.round(m*k/1000)*1000) : PRE.buy[c].slice(0,4).map(v=>v/2); }
+  const val = up ? a.up : a.max, has = up ? ('up' in a) : ('max' in a);
+  $('qbody').innerHTML = head + `<div class="bud">
+    ${up ? '' : `<div class="seg3" id="mcur">${['USD','THB','RUB'].map(x=>`<button data-c="${x}" class="${x===c?'sel':''}">${SIGN[x]} ${({USD:'доллары',THB:'баты',RUB:'рубли'})[x]}</button>`).join('')}</div>`}
+    <div class="pre" id="mpre">${pres.map(v=>`<button data-v="${v}" class="${has&&val===v?'sel':''}">до ${short(v,c)}${st.kind==='rent'?' / мес':''}</button>`).join('')}
+      ${up ? '' : `<button class="wide ${has&&val===null?'sel':''}" data-v="">Без ограничения</button>`}</div>
+    <div><label class="flabel" for="mown">Или своя сумма, ${SIGN[c]}${st.kind==='rent'?' в месяц':''}</label>
+      <input class="field" id="mown" inputmode="numeric" placeholder="например, ${fmt(pres[1]*1.2)}" value="${has&&val!=null&&!pres.includes(val)?fmt(val):''}"></div>
+    <button class="btn gold" id="mnext">Дальше</button></div>`;
+  const key = up ? 'up' : 'max';
+  if (!up) $('mcur').querySelectorAll('button').forEach(b=>b.onclick=()=>{ if (a.cur!==b.dataset.c){ a.cur=b.dataset.c; delete a.max; delete a.up; save(); renderStep(); } });
+  $('mpre').querySelectorAll('button').forEach(b=>b.onclick=()=>{ setAnswer(key, b.dataset.v===''?null:+b.dataset.v); haptic(); setTimeout(next,160); });
+  const inp = $('mown');
+  inp.oninput = ()=>{ const d=inp.value.replace(/\D/g,'').slice(0,12); inp.value = d ? fmt(+d) : ''; };
+  $('mnext').onclick = ()=>{
+    const d = +inp.value.replace(/\D/g,'');
+    if (d>0) setAnswer(key, d); else if (!(key in a)) return toast('Выберите сумму или введите свою');
+    next();
+  };
 }
-function match(){
-  const a = S.a, rent = a.goal==='rent';
-  const budget = (rent?RENT_BUDGETS:BUY_BUDGETS)[a.budget ?? 1].v;
-  let r = CATALOG.map(p=>({p,s:score(p,a,budget,true)})).filter(x=>x.s>=0);
-  let relaxed = false;
-  if (r.length < 3){ relaxed = true; r = CATALOG.map(p=>({p,s:score(p,a,budget,false)})).filter(x=>x.s>=0); }
-  if (r.length < 3 && a.city!=='any'){ relaxed = true; const a2={...a,city:'any'}; r = CATALOG.map(p=>({p,s:score(p,a2,budget,false)})).filter(x=>x.s>=0); }
-  r.sort((x,y)=>y.s-x.s);
-  if (r.length < 3){ // в бюджете ничего нет — показываем ближайшие по цене с теми же городом и форматом
-    const a3 = {...a, beds:'any', ready:'any'};
-    const pool = CATALOG.filter(p=>score(p,a3,[0,1e12],false)>=0).sort((x,y)=>(rent?x.rent_thb-y.rent_thb:x.usd-y.usd));
-    const seen = new Set(r.map(x=>x.p.id));
-    return {list:[...r.map(x=>x.p), ...pool.filter(p=>!seen.has(p.id))], relaxed:'over'};
+function next(){
+  const L = steps();
+  if (S.edit){ // правим один ответ из подборки: идём к первому вопросу без ответа, иначе обратно в подборку
+    const i = L.findIndex(st=>!answered(st));
+    if (i<0){ S.edit=false; return showResults(); }
+    S.step = i; renderStep(); return window.scrollTo(0,0);
   }
-  return {list:r.map(x=>x.p), relaxed};
+  if (S.step < L.length-1){ S.step++; renderStep(); window.scrollTo(0,0); } else showResults();
 }
 
-/* ================= RESULTS ================= */
-const CITY = {phuket:'Пхукет', pattaya:'Паттайя'};
-function deadline(p){ if(p.year===0) return 'Готов к заселению'; if(!p.year) return p.resale?'Есть готовые лоты':'Строится'; return p.year<=2026?'Сдача в '+p.year:'Сдача в '+p.year; }
-function seaTxt(p){ if(!p.sea) return ''; return p.sea<1000 ? p.sea+' м до моря' : (p.sea/1000).toFixed(1).replace('.0','').replace('.',',')+' км до моря'; }
-function bedsTxt(p){ if(!p.beds.length) return ''; const b=p.beds.map(x=>x===0?'студии':x).join(', '); return p.beds.length===1 && p.beds[0]===0 ? 'Студии' : (p.beds[0]===0 ? 'Студии, ' + p.beds.filter(x=>x).join(', ') + ' сп.' : b + ' сп.'); }
-function thb(p){ return p.thb || Math.round(p.usd*CFG.thb_per_usd/1000)*1000; }
+/* ================= СРОКИ ================= */
+function status(p){
+  if (p.year===0) return {k:'ready', t:'Готов, можно заезжать'};
+  if (p.year && (p.year<=CFG.ready_until_year || CFG.keys_confirmed.includes(p.id))) return {k:'ready', t:`Дом сдан в ${p.year} году, можно заезжать`};
+  if (p.year && p.year<=Y) return {k:'check', y:p.year, t:`Сдача заявлена на ${p.year} год, выдачу ключей уточняем`};
+  if (p.year) return {k:'build', y:p.year, t:`Сдача в ${p.year} году, квартал уточняем`};
+  return {k:'unknown', t:'Срок сдачи уточняем'};
+}
+// → null, если по срокам подходит; иначе текст, чем отличается
+function timeGap(p){
+  const a = S.a, s = status(p);
+  if (a.goal==='rent') return null;
+  if (a.goal==='resale'){
+    if (s.k==='ready') return 'x';                       // готовое под перепродажу со стройки не показываем
+    if (s.k==='unknown') return 'Срок сдачи уточняем';
+    const left = s.y - Y;
+    if (a.stage==='early' && left<2) return `Сдача уже в ${s.y} году — это не старт продаж`;
+    if (a.stage==='mid' && left>=2) return `До сдачи ещё ${left} ${plural(left,'год','года','лет')}`;
+    return null;
+  }
+  const r = a.ready;
+  if (!r || r==='any') return null;
+  if (r==='y3'){
+    if (s.k==='ready') return 'x';
+    if (s.k==='unknown') return 'Срок сдачи уточняем';
+    return s.y - Y > 3 ? `Сдача в ${s.y} году — ждать дольше 3 лет` : null;
+  }
+  if (s.k==='ready') return null;
+  if (r==='now') return s.k==='check' ? `Сдача заявлена на ${s.y} год, но выдачу ключей ещё не подтвердили` : s.k==='build' ? `Дом строится, сдача в ${s.y} году` : 'Срок сдачи уточняем';
+  if (s.k==='unknown') return 'Срок сдачи уточняем';
+  const h = new Date(NOW); h.setMonth(h.getMonth() + (r==='h6'?6:12));
+  if (s.y < h.getFullYear()) return null;
+  if (s.y === h.getFullYear()) return h.getMonth()>=9 ? null : `Сдача в ${s.y} году, квартал уточняем — может быть позже, чем через полгода`;
+  return `Сдача в ${s.y} году — это позже, чем вы планируете`;
+}
+
+/* ================= ПОДБОР ================= */
+const wantBeds = () => ({'0':[0], '1':[1], '2':[2], '3':[3,4,5,6,7,8]})[S.a.beds] || null;
+// Жёсткие условия: курорт, формат, наличие цены, спальни. По ним «почти подходит» не бывает.
+function hard(p, city){
+  const a = S.a;
+  if (isRent() ? !(p.rental && p.rent_thb) : !p.usd) return false;
+  if (city && city!=='both' && p.city!==city) return false;
+  if (a.type==='villa' && !p.villa) return false;
+  if (a.type==='apt' && p.villa) return false;
+  const w = wantBeds();
+  if (w && !(p.beds||[]).some(b=>w.includes(b))) return false;
+  return true;
+}
+function gaps(p){
+  const g = {}, pr = priceUSD(p), mx = maxUSD();
+  if (pr > mx*1.0005) g.budget = pr - mx;
+  const t = timeGap(p); if (t) g.time = t;
+  if (!isRent() && S.a.pay==='inst' && !p.installment && !(S.a.up!=null && toUSD(S.a.up,cur())>=pr)) g.inst = true;
+  return g;
+}
+function rank(list){
+  const a = S.a, mx = maxUSD();
+  return list.sort((x,y)=>{
+    if (a.goal==='invest'||a.goal==='both'){ if ((y.grr||0)!==(x.grr||0)) return (y.grr||0)-(x.grr||0); }
+    if (!!y.img !== !!x.img) return y.img?1:-1;
+    const px=priceUSD(x), py=priceUSD(y);
+    return mx===Infinity ? px-py : py-px;                // с бюджетом: ближе к максимуму — выше
+  });
+}
+function match(city){
+  city = city || S.a.city;
+  const pool = CATALOG.filter(p=>hard(p, city)), exact=[], near={budget:[], time:[], inst:[]};
+  for (const p of pool){
+    const g = gaps(p), ks = Object.keys(g);
+    if (!ks.length) exact.push(p);
+    else if (ks.length===1 && g.time!=='x'){
+      if (g.budget!=null){ if (priceUSD(p) <= maxUSD()*CFG.near_budget) near.budget.push(p); }
+      else if (g.time) near.time.push(p);
+      else near.inst.push(p);
+    }
+  }
+  rank(exact); near.budget.sort((x,y)=>priceUSD(x)-priceUSD(y)); near.time.sort((x,y)=>(x.year||9999)-(y.year||9999)); rank(near.inst);
+  // самый доступный вариант с теми же параметрами, если в бюджете ничего нет
+  let cheapest = null;
+  if (!exact.length){ const c = pool.filter(p=>{ const g=gaps(p); return !g.time && !g.inst; }).sort((x,y)=>priceUSD(x)-priceUSD(y))[0]; if (c) cheapest = c; }
+  return {exact, near, cheapest, pool};
+}
+function mixCities(list){ // оба курорта: чередуем, чтобы сверху были оба
+  const a = list.filter(p=>p.city==='phuket'), b = list.filter(p=>p.city==='pattaya'), out=[];
+  for (let i=0;i<Math.max(a.length,b.length);i++){ if(a[i]) out.push(a[i]); if(b[i]) out.push(b[i]); }
+  return out;
+}
+
+/* ================= КАРТОЧКИ ================= */
+function bedsTxt(p){ const b=p.beds||[]; if(!b.length) return 'уточняем'; return b.map(x=>x===0?'студия':x).join(', ') + (b.some(x=>x>0)?' сп.':''); }
+function seaTxt(p){ if(!p.sea) return 'уточняем'; return p.sea<1000 ? p.sea+' м' : (p.sea/1000).toFixed(1).replace('.0','').replace('.',',')+' км'; }
 function priceHTML(p){
-  if (S.a.goal==='rent') return `<div class="price">От ${fmt(p.rent_thb)} ฿ / мес</div><div class="alt">≈ ${fmt(p.rent_thb/CFG.thb_per_usd)} $ в месяц</div>`;
-  return `<div class="price">От ${fmt(thb(p))} ฿</div><div class="alt">≈ ${fmt(p.usd)} $ · ${fmt(p.usd*CFG.rub_per_usd)} ₽</div>`;
+  const c = cur(), u = priceUSD(p), second = c==='THB' ? 'USD' : c;
+  if (isRent()) return `<div class="price">от ${fmt(p.rent_thb)} ฿ / мес</div><div class="alt">≈ ${money(u,second)} в месяц · ставка ориентировочная</div>`;
+  const thb = p.thb || Math.round(p.usd*CFG.thb_per_usd/1000)*1000;
+  return `<div class="price">от ${fmt(thb)} ฿</div><div class="alt">≈ ${money(u,second)}</div>`;
 }
-function imgHTML(p){ return p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.remove()">` : ''; }
-function perkTxt(p){
-  if (S.a.goal==='rent') return '';
-  if (p.grr) return `Гарантированный доход ${String(p.grr).replace('.',',')}%`;
-  if (p.installment) return 'Рассрочка от застройщика';
+function imgHTML(p){ return p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">` : ''; }
+function bedNote(p){
+  const w = wantBeds(), b = p.beds||[]; if (!w || !b.length) return '';
+  const min = Math.min(...b), mine = b.filter(x=>w.includes(x));
+  if (mine.length && Math.min(...mine) > min) return `Цена «от» — за самую маленькую планировку в комплексе. Стоимость ${S.a.beds==='3'?'квартиры с 3 спальнями':'нужной вам планировки'} уточнит Сергей.`;
   return '';
 }
-function locTxt(p){ return `${CITY[p.city]}, ${p.district}. ${deadline(p)}`; }
-function cardHTML(p,i){
-  const perk = perkTxt(p);
-  return `<div class="card">
-    <div class="ph">${imgHTML(p)}${p.grr&&S.a.goal!=='rent'?`<span class="tag">Доход ${String(p.grr).replace('.',',')}% гарантирован</span>`:(p.villa?'<span class="tag">Вилла</span>':'')}</div>
+function gapHTML(p){
+  const g = gaps(p), out=[];
+  if (g.budget!=null) out.push(`<span class="diff">Дороже бюджета на ${money(g.budget,cur())}${isRent()?' в месяц':''}</span>`);
+  if (g.time && g.time!=='x') out.push(`<span class="diff">${esc(g.time)}</span>`);
+  if (g.inst) out.push(`<span class="diff">Рассрочки от застройщика нет</span>`);
+  return out.join(' ');
+}
+function cardHTML(p, opts){
+  opts = opts||{}; const rent = isRent(), s = status(p), on = S.fav.includes(p.id), note = bedNote(p);
+  return `<div class="card" data-id="${esc(p.id)}">
+    <div class="ph">${imgHTML(p)}${p.villa?'<span class="tag">Вилла</span>':(p.grr&&!rent?`<span class="tag">Гарантированный доход ${String(p.grr).replace('.',',')}%</span>`:'')}
+      <button class="fav ${on?'on':''}" data-fav="${esc(p.id)}" aria-pressed="${on}">${on?'✓ В сравнении':'+ Сравнить'}</button></div>
     <div class="cb">${priceHTML(p)}
-      <h3>${p.name}</h3><div class="loc">${locTxt(p)}</div>${perk?`<div class="perk">${perk}</div>`:''}
-      <div class="cbtns"><button class="btn outline sm" data-d="${i}">Подробнее</button><button class="btn gold sm" data-l="${i}">Цены и планировки</button></div>
+      <h3>${esc(p.name)}</h3>
+      <div class="meta">
+        <div><span>Курорт, район</span>${CITY[p.city]}, ${esc(p.district||'')}</div>
+        <div><span>Спальни</span>${bedsTxt(p)}</div>
+        <div><span>${rent?'Статус дома':'Срок сдачи'}</span>${s.t}</div>
+        <div><span>До моря</span>${seaTxt(p)}</div>
+      </div>
+      ${opts.gap ? gapHTML(p) : ''}
+      ${!rent&&p.installment?'<div class="perk" style="margin-top:8px">Есть рассрочка от застройщика</div>':''}
+      ${note?`<div class="note">${note}</div>`:''}
+      ${rent?'<div class="note">Депозит, минимальный срок и что входит в ставку Сергей уточнит под ваши даты.</div>':''}
+      <div class="cbtns"><button class="btn outline sm" data-d="${esc(p.id)}">Подробнее</button><button class="btn gold sm" data-l="${esc(p.id)}">${rent?'Узнать ставку':'Запросить цены'}</button></div>
     </div></div>`;
 }
-function mln(n){ return n>=1e6 ? String(Math.round(n/1e5)/10).replace('.',',')+' млн' : fmt(n); }
-function miniHTML(p,i){
-  const price = S.a.goal==='rent' ? `от ${fmt(p.rent_thb)} ฿/мес` : `от ${mln(thb(p))} ฿`;
-  return `<div class="card" role="button" tabindex="0" data-d="${i}" style="cursor:pointer"><div class="ph">${imgHTML(p)}</div><div class="cb"><h3>${p.name}</h3><div class="alt">${p.district}, ${price}</div></div></div>`;
+function bindCards(root){
+  root.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>openSheet(byId(b.dataset.d)));
+  root.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>toContact('object', byId(b.dataset.l)));
+  root.querySelectorAll('[data-fav]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); toggleFav(b.dataset.fav); });
+}
+function toggleFav(id){
+  const i = S.fav.indexOf(id);
+  if (i>=0) S.fav.splice(i,1); else { if (S.fav.length>=4) return toast('В сравнении максимум 4 комплекса'); S.fav.push(id); }
+  save(); haptic();
+  document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b=>{ const on=S.fav.includes(id); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.textContent = on?'✓ В сравнении':'+ Сравнить'; });
+  cmpBar();
+}
+function cmpBar(){
+  const n = S.fav.length, show = n>0 && document.querySelector('.screen.on').id==='s-res';
+  $('cmpbar').hidden = !show; document.body.classList.toggle('hascmp', show);
+  $('cmp-n').textContent = n===1 ? 'Отмечен 1 комплекс. Добавьте ещё один' : `В сравнении: ${n}`;
+  $('cmp-open').textContent = n>1 ? 'Сравнить' : 'Открыть';
+}
+
+/* ================= ПОДБОРКА ================= */
+function chipList(){
+  const a = S.a, c = cur(), out = [['goal', GOALS[a.goal]], ['city', CITY[a.city]], ['type', ({apt:'Квартира', villa:'Вилла', any:'Любой формат'})[a.type]]];
+  out.push(['max', a.max==null ? 'Без ограничения' : 'до '+short(a.max,c)+(isRent()?' / мес':'')]);
+  if (a.pay==='inst') out.push(['up', 'взнос '+(a.up!=null?short(a.up,c):'—')]);
+  out.push(['beds', BEDS[a.beds]]);
+  if (a.ready) out.push(['ready', ({now:'Заезд сразу', h6:'За полгода', y1:'За год', y3:'Ждать 1–3 года', any:'Срок не важен'})[a.ready]]);
+  if (a.stage) out.push(['stage', ({early:'На старте', mid:'Ближе к сдаче', any:'Любой этап'})[a.stage]]);
+  if (a.rwhen) out.push(['rwhen', 'Заезд: '+a.rwhen.toLowerCase()]);
+  if (a.rterm) out.push(['rterm', a.rterm]);
+  return out.filter(x=>x[1]);
+}
+function editStep(k){
+  const i = steps().findIndex(st=>st.k===k); if (i<0) return;
+  S.edit = k!=='goal'; S.step = i; go('s-quiz'); renderStep();
 }
 function showResults(){
-  const {list, relaxed} = match(); S.results = list;
-  const top = list.slice(0, CFG.show_top), rest = Math.max(0, list.length - top.length);
-  $('res-title').textContent = relaxed==='over' && top.length ? 'Подобрал ближайшие варианты' : top.length ? `Подходят ${list.length} ${plural(list.length,'проект','проекта','проектов')}. Три лучших:` : 'Подберу вручную';
-  $('res-sub').textContent = relaxed==='over' ? 'В этом бюджете вариантов почти нет, вот ближайшие по цене. Застройщики часто дают скидку или рассрочку, уточню.' : relaxed ? 'Точных совпадений мало, добавил ближайшие по бюджету.' : (top.length ? '' : 'Под такие параметры есть закрытые предложения, расскажу лично.');
-  $('res-sub').style.display = $('res-sub').textContent ? '' : 'none';
-  const first = top[0] ? cardHTML(top[0],0) : '';
-  const minis = top.slice(1).length ? `<div class="mini">${top.slice(1).map((p,k)=>miniHTML(p,k+1)).join('')}</div>` : '';
-  $('res-list').innerHTML = first + minis;
-  const peek = list.slice(top.length, top.length+3);
-  $('res-more').innerHTML = `<div class="more">
-    ${peek.length?`<div class="thumbs">${peek.map(p=>`<i style="background-image:url('${p.img}')"></i>`).join('')}</div>`:''}
-    <b>${rest ? `Ещё ${rest} ${plural(rest,'проект','проекта','проектов')} под ваш запрос` : 'Есть закрытые предложения'}</b>
-    <span>Полный список с планировками и ценами Сергей пришлёт лично.</span>
-    <button class="btn gold" id="btn-more">Посмотреть остальные</button></div>`;
-  $('res-list').querySelectorAll('[data-d]').forEach(b=>{ const f=()=>openSheet(top[+b.dataset.d]); b.onclick=f; b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); f(); } }; });
-  $('res-list').querySelectorAll('[data-l]').forEach(b=>b.onclick=(e)=>{ e.stopPropagation(); toContact('object', top[+b.dataset.l]); });
-  $('btn-more').onclick = ()=>toContact('more');
-  S.viewed = top.map(p=>p.name);
-  go('s-res'); track('results',{count:list.length, top:S.viewed});
-  try{ tg && tg.requestWriteAccess && tg.requestWriteAccess(); }catch(e){}
-}
-function plural(n,a,b,c){ n=Math.abs(n)%100; const m=n%10; if(n>10&&n<20) return c; if(m>1&&m<5) return b; if(m===1) return a; return c; }
+  S.mode = 'quiz'; S.edit = false;
+  const a = S.a, v = S.view, rent = isRent();
+  const alt = v.alt && OTHER[a.city];                    // человек сам попросил показать другой курорт
+  const city = alt || a.city;
+  const m = match(city);
+  let exact = m.exact;
+  if (city==='both'){ if (v.tab && v.tab!=='all') exact = exact.filter(p=>p.city===v.tab); else exact = mixCities(exact); }
+  v.shown = v.shown || CFG.page;
+  const n = exact.length, word = n => plural(n,'комплекс','комплекса','комплексов');
 
-/* ================= DETAIL ================= */
+  $('res-eye').textContent = alt ? `Смотрим ${CITY[alt]} по вашему запросу` : 'Ваша подборка';
+  $('res-chips').innerHTML = chipList().map(([k,t])=>`<button data-k="${k}">${esc(t)}</button>`).join('');
+  $('res-chips').querySelectorAll('button').forEach(b=>b.onclick=()=>editStep(b.dataset.k));
+  $('res-title').textContent = n ? `${n===1?'Подходит':'Подходят'} ${n} ${word(n)}` : 'Точных совпадений нет';
+  $('res-sub').textContent = n ? (rent ? 'Все — в аренду, в вашем бюджете и с нужным числом спален.' : 'Каждый проходит по курорту, бюджету, спальням и срокам. Цена «от» — минимальная в комплексе.')
+    : 'По всем условиям сразу ничего не нашлось. Ниже — что можно изменить.';
+  $('res-sub').style.display = '';
+
+  // вкладки курортов
+  if (city==='both' && m.exact.length){
+    const cnt = c => m.exact.filter(p=>p.city===c).length, t = v.tab||'all';
+    $('res-tabs').innerHTML = `<div class="tabs3">${[['all','Все '+m.exact.length],['phuket','Пхукет '+cnt('phuket')],['pattaya','Паттайя '+cnt('pattaya')]].map(([k,l])=>`<button data-t="${k}" class="${k===t?'sel':''}">${l}</button>`).join('')}</div>`;
+    $('res-tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ v.tab=b.dataset.t; v.shown=CFG.page; showResults(); });
+  } else $('res-tabs').innerHTML = alt ? `<button class="linkbtn" id="alt-back">← Вернуться к запросу по ${a.city==='phuket'?'Пхукету':'Паттайе'}</button>` : '';
+  if ($('alt-back')) $('alt-back').onclick = ()=>{ S.view={}; showResults(); };
+
+  // точные совпадения, постранично
+  const shown = exact.slice(0, v.shown), rest = n - shown.length;
+  $('res-list').innerHTML = shown.map(p=>cardHTML(p)).join('') + (rest>0 ? `<button class="btn outline" id="res-next">Показать ещё ${Math.min(rest,CFG.page)} из ${rest}</button>` : '');
+  bindCards($('res-list'));
+  if ($('res-next')) $('res-next').onclick = ()=>{ v.shown += CFG.page; const y=scrollY; showResults(); scrollTo(0,y); };
+
+  // почти подходят — показываем только по просьбе и с разницей
+  let h = '';
+  const nb = m.near.budget.length, nt = m.near.time.length, ni = m.near.inst.length;
+  if (nb+nt+ni){
+    h += `<div class="sec"><h3>${n?'Почти подходят':'Что есть рядом с вашим запросом'}</h3><p>Отличаются одним условием. Покажу, если вы готовы его поменять.</p>`;
+    const grp = (key, list, btn) => list.length ? (v[key] ? `<div class="rlist">${list.map(p=>cardHTML(p,{gap:1})).join('')}</div>` : `<button class="btn outline" data-open="${key}">${btn} · ${list.length}</button>`) : '';
+    h += grp('nb', m.near.budget, rent?'Готов(а) платить немного больше':'Готов(а) немного увеличить бюджет');
+    h += grp('nt', m.near.time, a.goal==='resale'?'Другой этап стройки':'Готов(а) подождать');
+    h += grp('ni', m.near.inst, 'Готов(а) без рассрочки');
+    h += '</div>';
+  }
+  if (!n){
+    h += '<div class="infobox">';
+    if (m.cheapest){
+      const d = priceUSD(m.cheapest) - maxUSD();
+      h += `<b>Самый доступный вариант — от ${money(priceUSD(m.cheapest),cur())}${rent?' в месяц':''}</b><span>Это на ${money(d,cur())} больше вашего бюджета. Остальные условия те же.</span>`;
+    } else h += `<b>С такими условиями в каталоге ничего нет</b><span>Попробуйте изменить формат, спальни или срок — или попросите Сергея поискать вручную.</span>`;
+    h += `<div class="acts2"><button class="btn outline sm" data-edit="max">Изменить бюджет</button><button class="btn outline sm" data-edit="${rent?'beds':(a.goal==='resale'?'stage':'ready')}">${rent?'Изменить спальни':'Изменить срок'}</button></div>
+      <button class="btn gold" id="res-manual">Попросить Сергея подобрать вручную</button></div>`;
+  }
+  // другой курорт — только по выбору человека
+  if (!alt && OTHER[a.city]){
+    const o = match(OTHER[a.city]).exact.length;
+    if (o && n<3) h += `<div class="infobox"><b>${CITY[OTHER[a.city]]}: ${o} ${word(o)} по тем же условиям</b><span>Это другой курорт. Показать только если вы готовы его рассматривать.</span><button class="btn outline sm" id="alt-go">Посмотреть ${CITY[OTHER[a.city]]==='Пхукет'?'Пхукет':'Паттайю'}</button></div>`;
+  }
+  $('res-near').innerHTML = h; bindCards($('res-near'));
+  $('res-near').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{ v[b.dataset.open]=1; const y=scrollY; showResults(); scrollTo(0,y); });
+  $('res-near').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editStep(b.dataset.edit));
+  if ($('res-manual')) $('res-manual').onclick = ()=>toContact('manual');
+  if ($('alt-go')) $('alt-go').onclick = ()=>{ S.view={alt:1}; showResults(); };
+
+  // общий запрос и «ничего не понравилось»
+  $('res-more').innerHTML = (n ? `<div class="more"><b>${rent?'Узнать актуальные ставки на ваши даты':'Получить актуальные цены и наличие'}</b>
+      <span>Сергей пришлёт ${rent?'свободные варианты и условия аренды':'планировки и свободные квартиры'} по ${n===1?'этому комплексу':'этим комплексам'}.</span>
+      <button class="btn gold" id="btn-all">Запросить по всей подборке</button></div>` : '')
+    + `<div class="sec" style="margin-top:16px"><h3 style="font-size:16px">${n?'Не нашли то, что искали?':'Что для вас важнее всего?'}</h3><p>Нажмите — и Сергей продолжит с этого места.</p>
+      <div class="reasons">${['Далеко от пляжа','Дорого','Долго ждать сдачи','Не тот район','Хочу другую планировку','Другое'].map(r=>`<button data-r="${r}">${r}</button>`).join('')}</div></div>`;
+  if ($('btn-all')) $('btn-all').onclick = ()=>toContact('all');
+  $('res-more').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>openChat('tg', `${summary()} Посмотрел(а) подборку, не подошло: ${b.dataset.r.toLowerCase()}. Подскажите, что можно посмотреть ещё?`));
+  S.results = exact; S.viewed = shown.map(p=>p.name);
+  go('s-res');
+}
+
+/* ================= ВХОД ПО ССЫЛКЕ НА КОМПЛЕКС ================= */
+function showEntry(p){
+  S.mode = 'entry'; S.entry = p;
+  $('res-eye').textContent = 'Вы смотрели этот комплекс';
+  $('res-chips').innerHTML = ''; $('res-tabs').innerHTML = '';
+  $('res-title').textContent = p.name;
+  $('res-sub').textContent = 'Можно сразу уточнить наличие или договориться о просмотре — анкету проходить не нужно.'; $('res-sub').style.display='';
+  $('res-list').innerHTML = cardHTML(p) + `<div class="acts">${entryActs(p)}</div>`;
+  bindCards($('res-list')); bindActs($('res-list'), p);
+  const sim = CATALOG.filter(x=>x.id!==p.id && x.city===p.city && !!x.villa===!!p.villa && x.usd && p.usd && Math.abs(x.usd-p.usd)<=p.usd*.25).sort((x,y)=>Math.abs(x.usd-p.usd)-Math.abs(y.usd-p.usd)).slice(0,3);
+  $('res-near').innerHTML = sim.length ? `<div class="sec"><h3>Похожие в этом бюджете</h3><p>${CITY[p.city]}, ${p.villa?'виллы':'квартиры'}, цена в пределах ±25%.</p><div class="rlist">${sim.map(x=>cardHTML(x)).join('')}</div></div>` : '';
+  bindCards($('res-near'));
+  $('res-more').innerHTML = `<div class="more"><b>Хотите подобрать под себя?</b><span>Несколько вопросов — и покажу только то, что подходит по бюджету, спальням и срокам.</span><button class="btn gold" id="btn-quiz">Пройти подбор</button></div>`;
+  $('btn-quiz').onclick = startQuiz;
+  go('s-res');
+}
+function entryActs(p){
+  return `<button class="btn gold" data-act="avail">Уточнить наличие и цену</button>
+    <div class="acts2"><button class="btn outline sm" data-act="visit">Договориться о просмотре</button><button class="btn outline sm" data-act="video">Показ по видеосвязи</button></div>
+    <div class="acts2"><button class="btn outline sm" data-act="ask">Задать вопрос</button><button class="btn outline sm" data-act="share">Поделиться</button></div>`;
+}
+function bindActs(root, p){
+  const T = {avail:`Интересует ${p.name}. Подскажите, пожалуйста, что сейчас свободно и по какой цене?`,
+    visit:`Интересует ${p.name}. Хочу договориться о просмотре — когда можно приехать?`,
+    video:`Интересует ${p.name}. Можно посмотреть по видеосвязи? Удобное время напишу.`,
+    ask:`Вопрос по ${p.name}: `};
+  root.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+    const k = b.dataset.act;
+    if (k==='share') return share([p]);
+    openChat('tg', `Здравствуйте, Сергей! ${T[k]}`);
+  });
+}
+function share(list){
+  const param = list.length>1 ? 'c_'+list.map(p=>p.id).join('__') : 'o_'+list[0].id;
+  const url = `https://t.me/${CFG.bot}/${CFG.app}?startapp=${param}`;
+  const text = list.length>1 ? 'Посмотри, сравниваю: '+list.map(p=>p.name).join(' и ') : 'Посмотри: '+list[0].name;
+  const u = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+  tg ? tg.openTelegramLink(u) : window.open(u,'_blank');
+}
+
+/* ================= КАРТОЧКА КОМПЛЕКСА ================= */
 function openSheet(p){
-  track('detail',{id:p.id}); if(!S.viewed.includes(p.name)) S.viewed.push(p.name);
-  const rent = S.a.goal==='rent';
+  if(!S.viewed.includes(p.name)) S.viewed.push(p.name);
+  const rent = isRent(), s = status(p), note = bedNote(p), on = S.fav.includes(p.id);
   $('sheet').innerHTML = `<div class="ph"><button class="x" id="sx" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${imgHTML(p)}</div>
-   <div class="cb">${priceHTML(p)}<h3 style="font-size:21px">${p.name}</h3><div class="loc">${p.villa?'Виллы':'Апартаменты'}, ${CITY[p.city]}, ${p.district}</div>
+   <div class="cb">${priceHTML(p)}<h3 style="font-size:21px">${esc(p.name)}</h3><div class="loc">${p.villa?'Виллы':'Квартиры'} · ${CITY[p.city]}, ${esc(p.district||'')}</div>
    <div class="kv">
-     <div><span>Срок сдачи</span><b>${deadline(p)}</b></div>
-     <div><span>До моря</span><b>${seaTxt(p).replace(' до моря','')||'уточню'}</b></div>
-     <div><span>Планировки</span><b>${bedsTxt(p)||'уточню'}</b></div>
-     <div><span>${rent?'Формат':'Оплата'}</span><b>${rent?'Долгосрочная аренда':(p.installment?'Рассрочка':'По договорённости')}</b></div>
+     <div><span>${rent?'Статус дома':'Срок сдачи'}</span><b>${s.t}</b></div>
+     <div><span>До моря</span><b>${seaTxt(p)}</b></div>
+     <div><span>Спальни</span><b>${bedsTxt(p)}</b></div>
+     <div><span>${rent?'Аренда':'Оплата'}</span><b>${rent?'От месяца, ставка зависит от дат и срока':(p.installment?'Есть рассрочка':'Рассрочку уточняем')}</b></div>
      ${p.grr&&!rent?`<div style="grid-column:1/-1"><span>Гарантированный доход</span><b style="color:var(--forest)">${String(p.grr).replace('.',',')}% годовых от застройщика</b></div>`:''}
    </div>
-   <div class="flist">${p.features.map(f=>`<span>${f}</span>`).join('')}</div>
-   <button class="btn gold" id="sl">Получить планировки и точные цены</button>
-   <p class="legal">Цены «от» с сайта застройщика. Актуальную стоимость и наличие уточнит Сергей.</p></div>`;
+   ${note?`<p class="note" style="margin:0 0 12px">${note}</p>`:''}
+   ${rent?'<p class="note" style="margin:0 0 12px">Пока даты неизвестны, ставка ориентировочная. Депозит, минимальный срок и что включено Сергей уточнит под ваши даты.</p>':''}
+   <div class="flist">${(p.features||[]).map(f=>`<span>${esc(f)}</span>`).join('')}</div>
+   <div class="acts">${entryActs(p)}
+     <button class="btn outline sm" id="s-fav">${on?'✓ В сравнении — убрать':'+ Добавить в сравнение'}</button>
+     ${p.url?`<button class="linkbtn" id="s-url">Все фото и описание на сайте →</button>`:''}</div>
+   <p class="legal">${rent?'Ставка «от» — с сайта агентства.':'Цена «от» — с сайта агентства, это минимальная цена в комплексе.'} Метраж, актуальную стоимость и наличие уточнит Сергей.</p></div>`;
   $('sheet-bg').style.display='block'; requestAnimationFrame(()=>$('sheet').classList.add('on'));
-  $('sx').onclick = closeSheet; $('sl').onclick = ()=>{ closeSheet(); toContact('object', p); };
+  $('sx').onclick = closeSheet; bindActs($('sheet'), p);
+  $('s-fav').onclick = ()=>{ toggleFav(p.id); closeSheet(); };
+  if ($('s-url')) $('s-url').onclick = ()=>{ tg ? tg.openLink(p.url) : window.open(p.url,'_blank'); };
 }
 function closeSheet(){ $('sheet').classList.remove('on'); setTimeout(()=>$('sheet-bg').style.display='none',250); }
 $('sheet-bg').onclick = closeSheet;
 
-/* ================= CONTACT ================= */
-let contactObj = null;
-function toContact(trigger, obj){
-  S.trigger = trigger; contactObj = obj || null;
-  const rest = Math.max(0, S.results.length - CFG.show_top);
-  if (trigger==='more'){
-    $('c-title').innerHTML = rest ? `Ещё ${rest} ${plural(rest,'проект','проекта','проектов')} под ваш запрос` : 'Есть закрытые предложения';
-    $('c-lead').textContent = 'Включая лоты, которых нет на сайте. Сергей пришлёт полную подборку с планировками и ценами — куда удобнее?';
-  } else {
-    $('c-title').innerHTML = `Планировки и цены ${obj.name}`;
-    $('c-lead').textContent = 'Пришлю прайс, свободные лоты, планировки и график платежей. Куда отправить?';
-  }
-  go('s-contact'); track('contact_open',{trigger, obj: obj&&obj.id});
+/* ================= СРАВНЕНИЕ ================= */
+function openCompare(){
+  const L = S.fav.map(byId).filter(Boolean); if (!L.length) return;
+  const rent = isRent(), c = cur(), second = c==='THB'?'USD':c;
+  const row = (t, f) => `<tr><th>${t}</th>${L.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`;
+  $('sheet').innerHTML = `<div class="cb" style="padding-top:22px">
+    <button class="x" id="sx" aria-label="Закрыть" style="position:absolute"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3 style="font-size:21px;margin:0 50px 12px 0">Сравнение</h3>
+    <div class="cscroll"><table class="ctable"><thead><tr><td></td>${L.map(p=>`<td>${esc(p.name)}</td>`).join('')}</tr></thead><tbody>
+      ${row(rent?'Ставка от':'Цена от', p=> rent ? (p.rent_thb?fmt(p.rent_thb)+' ฿/мес':'не сдаётся') : (p.usd?fmt(p.thb||Math.round(p.usd*CFG.thb_per_usd/1000)*1000)+' ฿<br><span style="color:var(--muted)">≈ '+money(p.usd,second)+'</span>':'уточняем'))}
+      ${row('Курорт', p=>CITY[p.city]+', '+esc(p.district||''))}
+      ${row('Спальни', bedsTxt)}
+      ${row('Сдача', p=>status(p).t)}
+      ${row('До моря', seaTxt)}
+      ${rent?'':row('Рассрочка', p=>p.installment?'есть':'уточняем')}
+    </tbody></table></div>
+    <p class="note">Цена «от» — минимальная в комплексе. Стоимость нужной планировки, метраж и первый взнос Сергей пришлёт по всем отмеченным сразу.</p>
+    <div class="acts" style="margin-top:14px"><button class="btn gold" id="cmp-req">Запросить ${rent?'ставки':'наличие и график платежей'} по ${L.length>1?'всем':'нему'}</button>
+      <div class="acts2"><button class="btn outline sm" id="cmp-share">Поделиться</button><button class="btn outline sm" id="cmp-clear">Очистить</button></div></div></div>`;
+  $('sheet-bg').style.display='block'; requestAnimationFrame(()=>$('sheet').classList.add('on'));
+  $('sx').onclick = closeSheet;
+  $('cmp-req').onclick = ()=>{ closeSheet(); toContact('compare'); };
+  $('cmp-share').onclick = ()=>share(L);
+  $('cmp-clear').onclick = ()=>{ S.fav=[]; save(); closeSheet(); document.querySelectorAll('[data-fav]').forEach(b=>{ b.classList.remove('on'); b.textContent='+ Сравнить'; }); cmpBar(); };
 }
-function leadPayload(extra){
-  return Object.assign({ initData: tg?tg.initData:'', src:startParam, answers:S.a, viewed:S.viewed, trigger:S.trigger,
-    object: contactObj && {id:contactObj.id, name:contactObj.name, url:contactObj.url}, matched:S.results.length,
-    channel:S.when }, extra||{});
-}
-async function sendLead(extra){
-  return true; // статическая версия без сервера: заявка уходит сообщением менеджеру
-  const body = leadPayload(extra);
-  if (!tg){ console.log('LEAD (preview)', body); return true; }
-  try{ const r = await fetch(CFG.api+'/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); return r.ok; }catch(e){ return false; }
-}
-$('btn-contact').remove();
-function managerText(){
-  const b = (S.a.goal==='rent'?RENT_BUDGETS:BUY_BUDGETS)[S.a.budget ?? 1];
-  const obj = contactObj ? `Интересует ${contactObj.name}. ` : '';
-  return `Здравствуйте, Сергей! ${obj}Ищу: ${CITY[S.a.city]||'Пхукет/Паттайя'}, ${({apt:'апартаменты',villa:'вилла',any:'любой формат'})[S.a.type]||''}, бюджет ${b?b.t:''}. Пришлите, пожалуйста, подборку.`;
-}
-$('btn-tg').onclick = ()=>{ sendLead({channel:'Telegram (написал сам)'}); const u=`https://t.me/${CFG.manager_tg}?text=${encodeURIComponent(managerText())}`; tg ? tg.openTelegramLink(u) : window.open(u,'_blank'); track('tg_click'); };
-$('btn-wa').onclick = ()=>{ sendLead({channel:'WhatsApp (написал сам)'}); const u=`https://wa.me/${CFG.manager_wa}?text=${encodeURIComponent(managerText())}`; tg ? tg.openLink(u) : window.open(u,'_blank'); track('wa_click'); };
-$('when').querySelectorAll('button').forEach(b=>b.onclick=()=>{ S.when=b.dataset.v; $('when').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b)); });
-$('btn-phone').onclick = ()=>{
-  const v = $('phone').value.replace(/[^\d+]/g,'');
-  if (v.replace(/\D/g,'').length < 8){ toast('Проверьте номер телефона'); $('phone').focus(); return; }
-  const how = S.when==='Звонок' ? 'Перезвоните мне, пожалуйста' : 'Удобнее писать в '+S.when;
-  const text = encodeURIComponent(managerText()+` Мой номер: ${v}. ${how}.`);
-  if (S.when==='WhatsApp'){ const u=`https://wa.me/${CFG.manager_wa}?text=${text}`; tg ? tg.openLink(u) : window.open(u,'_blank'); }
-  else { const u=`https://t.me/${CFG.manager_tg}?text=${text}`; tg ? tg.openTelegramLink(u) : window.open(u,'_blank'); }
-  done();
-};
-function done(){ go('s-done'); haptic('heavy'); try{ tg && tg.HapticFeedback.notificationOccurred('success'); }catch(e){} }
-$('btn-again').onclick = ()=>go('s-res');
+$('cmp-open').onclick = openCompare;
 
-/* ================= NAV ================= */
+/* ================= ЗАЯВКА ================= */
+let contactObj = null;
+function summary(){
+  const a = S.a; if (!a.goal || S.mode==='entry') return 'Здравствуйте, Сергей!';
+  const c = cur(), parts = [GOALS[a.goal].toLowerCase(), CITY[a.city], ({apt:'квартира', villa:'вилла', any:'квартира или вилла'})[a.type], BEDS[a.beds] && BEDS[a.beds].toLowerCase()];
+  parts.push(a.max==null ? 'бюджет не ограничен' : 'бюджет до '+fmt(a.max)+' '+SIGN[c]+(isRent()?' в месяц':''));
+  if (a.pay==='inst') parts.push('в рассрочку'+(a.up!=null?', первый взнос '+fmt(a.up)+' '+SIGN[c]:''));
+  if (a.pay==='full') parts.push('оплата сразу');
+  if (a.ready) parts.push(({now:'заезд сразу', h6:'заезд в течение полугода', y1:'заезд в течение года', y3:'готов(а) ждать 1–3 года', any:'срок не важен'})[a.ready]);
+  if (a.months) parts.push('сам(а) буду приезжать: '+a.months.toLowerCase());
+  if (a.stage) parts.push(({early:'покупка на старте', mid:'покупка ближе к сдаче', any:'этап стройки не важен'})[a.stage]);
+  if (a.sell) parts.push('продать: '+a.sell.toLowerCase());
+  if (a.rwhen) parts.push('заезд: '+a.rwhen.toLowerCase());
+  if (a.rterm) parts.push('срок: '+a.rterm.toLowerCase());
+  return 'Здравствуйте, Сергей! Мой запрос: '+parts.filter(Boolean).join(', ')+'.';
+}
+function requestText(){
+  const rent = isRent(), what = rent ? 'свободные варианты и условия аренды' : 'актуальные цены, наличие и планировки';
+  const t = S.trigger;
+  if (t==='object' && contactObj) return `${summary()} Интересует ${contactObj.name}. Пришлите, пожалуйста, ${what}.`;
+  if (t==='compare'){ const L=S.fav.map(byId).filter(Boolean); return `${summary()} Сравниваю: ${L.map(p=>p.name).join(', ')}. Пришлите, пожалуйста, ${rent?'ставки и условия':'стоимость нужной планировки, наличие и график платежей'} по каждому.`; }
+  if (t==='manual') return `${summary()} В подборке точных совпадений не нашлось. Посмотрите, пожалуйста, вручную.`;
+  return `${summary()} Понравились: ${(S.results||[]).slice(0,6).map(p=>p.name).join(', ')}. Пришлите, пожалуйста, ${what}.`;
+}
+function toContact(trigger, obj){
+  S.trigger = trigger; contactObj = trigger==='object' ? obj : null;   // название прошлого комплекса не остаётся
+  const rent = isRent();
+  $('c-eye').textContent = rent ? 'Запрос на аренду' : 'Запрос Сергею';
+  const L = S.fav.map(byId).filter(Boolean);
+  $('c-title').textContent = trigger==='object' ? `Запрос по ${obj.name}` : trigger==='compare' ? `Запрос по ${L.length} ${plural(L.length,'комплексу','комплексам','комплексам')}` : trigger==='manual' ? 'Подбор вручную' : 'Запрос по всей подборке';
+  $('c-lead').textContent = trigger==='manual' ? 'Сергей посмотрит варианты, которых нет в каталоге, и напишет, что нашёл.' : rent ? 'Сергей проверит, что свободно на ваши даты, и пришлёт условия.' : 'Сергей пришлёт актуальные цены, свободные квартиры и планировки.';
+  const perks = rent ? ['Ставка на ваши даты и срок','Депозит и что входит в стоимость','Свободные варианты прямо сейчас'] : ['Планировки и актуальное наличие','Стоимость нужной вам планировки','График платежей'];
+  $('c-perks').innerHTML = perks.map(t=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="#F4E1A7" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>${t}</li>`).join('');
+  $('c-legal').innerHTML = `Номер получит Сергей Коновалов, Royal Property, и использует его только для ответа на этот запрос.${CFG.policy_url?` <a href="${esc(CFG.policy_url)}" target="_blank" rel="noopener">Условия обработки данных</a>`:''}`;
+  setWhen(S.when); go('s-contact');
+}
+function openChat(ch, text){
+  const u = ch==='wa' ? `https://wa.me/${CFG.manager_wa}?text=${encodeURIComponent(text)}` : `https://t.me/${CFG.manager_tg}?text=${encodeURIComponent(text)}`;
+  if (tg) ch==='wa' ? tg.openLink(u) : tg.openTelegramLink(u); else window.open(u,'_blank');
+}
+$('btn-tg').onclick = ()=>{ openChat('tg', requestText()); done('Telegram'); };
+$('btn-wa').onclick = ()=>{ openChat('wa', requestText()); done('WhatsApp'); };
+function setWhen(v){
+  S.when = v;
+  $('when').querySelectorAll('button').forEach(x=>x.classList.toggle('sel', x.dataset.v===v));
+  $('phone-l').textContent = v==='Звонок' ? 'Номер для звонка' : `Ваш номер в ${v}`;
+  $('btn-phone').textContent = v==='Звонок' ? 'Жду звонка' : `Жду сообщение в ${v}`;
+  $('call-time').hidden = v!=='Звонок';
+  try{ $('tz').textContent = 'Время — по вашему часовому поясу: '+Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(e){}
+}
+$('when').querySelectorAll('button').forEach(b=>b.onclick=()=>setWhen(b.dataset.v));
+const phoneVal = () => $('phone').value.replace(/[^\d+]/g,'');
+const phoneOK = () => /^\+\d{10,15}$/.test(phoneVal());
+$('phone').oninput = ()=>{ const el=$('phone'); let v=el.value.replace(/[^\d+\s()-]/g,''); v=v.replace(/(?!^)\+/g,''); el.value=v; $('btn-phone').disabled=!phoneOK(); if(phoneOK()){ el.classList.remove('bad'); $('phone-e').textContent=''; } };
+$('phone').onblur = ()=>{ const bad = !phoneOK(); $('phone').classList.toggle('bad', bad && !!$('phone').value); $('phone-e').textContent = bad && $('phone').value ? 'Введите номер с кодом страны: +7 900 000-00-00' : ''; };
+$('btn-phone').onclick = ()=>{
+  if (!phoneOK()){ $('phone').onblur(); $('phone').focus(); return; }
+  const v = S.when, how = v==='Звонок' ? `Перезвоните мне, пожалуйста: ${$('ctime').value.toLowerCase()} (мой часовой пояс ${Intl.DateTimeFormat().resolvedOptions().timeZone}).` : `Напишите мне в ${v}.`;
+  openChat(v==='WhatsApp'?'wa':'tg', `${requestText()} Мой номер: ${phoneVal()}. ${how}`); done(v==='WhatsApp'?'WhatsApp':'Telegram');
+};
+function done(ch){
+  $('done-p').textContent = `Мы открыли чат с Сергеем в ${ch} и подготовили сообщение. Нажмите «Отправить» — без этого запрос не уйдёт. Сергей отвечает сам, ежедневно с 9:00 до 20:00 по Таиланду, в этом же чате.`;
+  go('s-done'); haptic('heavy');
+}
+$('btn-again').onclick = ()=>{ S.mode==='entry' ? showEntry(S.entry) : showResults(); };
+
+/* ================= НАВИГАЦИЯ ================= */
 function go(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===id));
   window.scrollTo(0,0);
   const light = id==='s-res';
   document.body.classList.toggle('light', light);
-  if (tg) paint(light ? '#F8F7F3' : (id==='s-hero' ? '#17211D' : '#132E25'));
-  if (tg){ id==='s-hero' ? tg.BackButton.hide() : tg.BackButton.show(); }
+  if (tg){ paint(light ? '#F8F7F3' : (id==='s-hero' ? '#17211D' : '#132E25')); id==='s-hero' ? tg.BackButton.hide() : tg.BackButton.show(); }
+  cmpBar();
 }
 function back(){
-  const cur = document.querySelector('.screen.on').id;
+  const curS = document.querySelector('.screen.on').id;
   if ($('sheet').classList.contains('on')) return closeSheet();
-  if (cur==='s-quiz'){ if (S.step>0){ S.step--; renderStep(); } else go('s-hero'); }
-  else if (cur==='s-res'){ S.step = steps().length-1; go('s-quiz'); renderStep(); }
-  else if (cur==='s-contact') go('s-res');
-  else if (cur==='s-done') go('s-res');
+  if (curS==='s-quiz'){
+    if (S.edit){ S.edit=false; return steps().every(answered) ? showResults() : go('s-hero'); }
+    if (S.step>0){ S.step--; renderStep(); } else go('s-hero');
+  }
+  else if (curS==='s-res'){
+    if (S.view.alt){ S.view={}; return showResults(); }
+    if (S.mode==='entry') return go('s-hero');
+    S.step = steps().length-1; go('s-quiz'); renderStep();
+  }
+  else if (curS==='s-contact'||curS==='s-done') S.mode==='entry' ? showEntry(S.entry) : showResults();
 }
 $('qback').onclick = back; $('rback').onclick = back; $('cback').onclick = back;
 if (tg) tg.BackButton.onClick(back);
-$('bar-btn').onclick = ()=>{ haptic('medium'); S.step=0; go('s-quiz'); renderStep(); track('quiz_start'); };
+function startQuiz(){ haptic('medium'); S.mode='quiz'; S.entry=null; S.edit=false; S.step=0; S.view={}; go('s-quiz'); renderStep(); }
+$('bar-btn').onclick = startQuiz;
+$('btn-resume').onclick = ()=>{ S.mode='quiz'; showResults(); };
 
-/* ================= INIT ================= */
-(async ()=>{
-  $('hero-bg').style.backgroundImage = `url('${CFG.hero}')`;
-  const av = new Image(); av.onload=()=>{ $('avatar').innerHTML=''; $('avatar').appendChild(av); }; av.src = CFG.photo;
-  await loadCatalog();
-  if (CATALOG.length && $('st-proj')) $('st-proj').textContent = CATALOG.length;
-  track('open');
-})();
+/* ================= СТАРТ ================= */
+$('hero-bg').style.backgroundImage = `url('${CFG.hero}')`;
+{ const av = new Image(); av.onload=()=>{ $('avatar').innerHTML=''; $('avatar').appendChild(av); }; av.src = CFG.photo; }
+load();
+if (S.a.goal && steps().every(answered)) $('btn-resume').hidden = false;
+if (/^o_/.test(startParam)){ const p = byId(startParam.slice(2)); if (p) showEntry(p); }
+else if (/^c_/.test(startParam)){ const ids = startParam.slice(2).split('__').filter(byId); if (ids.length){ S.fav = ids.slice(0,4); if (S.a.goal && steps().every(answered)) showResults(); else showEntry(byId(ids[0])); openCompare(); } }
 </script>
 </body>
 </html>
