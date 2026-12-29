@@ -597,7 +597,7 @@ function lotsHTML(p, all){
   const cut = all ? L : L.slice(0,4);
   return `<div class="lots">${cut.map(l=>`<div class="${mine&&mine.includes(l)&&wantBeds()?'mine':''} ${l.thb>mx*1.0005?'over':''}"><span>${esc(l.l)}${l.a?' · '+esc(l.a):''}</span><b>от ${fmt(l.thb)} ฿</b></div>`).join('')}${cut.length<L.length?`<div class="morel">и ещё ${L.length-cut.length} ${plural(L.length-cut.length,'планировка','планировки','планировок')} — в «Подробнее»</div>`:''}</div>`;
 }
-function imgHTML(p){ return p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">` : ''; }
+function imgHTML(p){ return p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="if(!this.dataset.r&&this.src.indexOf('user/preview')>0){this.dataset.r=1;this.src=this.src.replace('user/preview','user/full')}else this.remove()">` : ''; }
 function bedNote(p){
   const w = wantBeds(), b = p.beds||[]; if (!w || !b.length) return '';
   if (p.lots) return lotsFor(p) ? '' : 'Точной цены для такого числа спален в прайсе нет — её уточнит Сергей. Ниже все планировки комплекса.';
