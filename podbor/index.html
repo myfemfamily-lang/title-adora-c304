@@ -235,6 +235,7 @@ select.field option{color:#000}
       <h1>Подберу квартиру или виллу в Таиланде: купить или снять</h1>
       <p>Несколько вопросов, и я покажу только те комплексы, которые подходят под ваш запрос.</p>
       <button class="btn gold" id="bar-btn">Начать подбор</button>
+      <button class="btn outline-light" id="btn-consult">Записаться на консультацию</button>
       <button class="btn outline-light" id="btn-resume" hidden>Вернуться к моей подборке</button>
       <div class="agent">
         <div class="avatar" id="avatar">СК</div>
@@ -891,19 +892,21 @@ function summary(){
 function requestText(){
   const rent = isRent(), what = rent ? 'свободные варианты и условия аренды' : 'актуальные цены, наличие и планировки';
   const t = S.trigger;
+  if (t==='consult') return 'Здравствуйте, Сергей! Хочу записаться на консультацию по недвижимости в Таиланде. Когда вам удобно?';
   if (t==='object' && contactObj) return `${summary()} Интересует ${contactObj.name}. Пришлите, пожалуйста, ${what}.`;
   if (t==='compare'){ const L=S.fav.map(byId).filter(Boolean); return `${summary()} Сравниваю: ${L.map(p=>p.name).join(', ')}. Пришлите, пожалуйста, ${rent?'ставки и условия':'стоимость нужной планировки, наличие и график платежей'} по каждому.`; }
   if (t==='manual') return `${summary()} В подборке точных совпадений не нашлось. Посмотрите, пожалуйста, вручную.`;
   return `${summary()} Понравились: ${(S.results||[]).slice(0,6).map(p=>p.name).join(', ')}. Пришлите, пожалуйста, ${what}.`;
 }
 function toContact(trigger, obj){
-  S.trigger = trigger; contactObj = trigger==='object' ? obj : null;   // название прошлого комплекса не остаётся
+  S.trigger = trigger; contactObj = trigger==='object' ? obj : null;
+  const consult = trigger==='consult';   // название прошлого комплекса не остаётся
   const rent = isRent();
-  $('c-eye').textContent = rent ? 'Запрос на аренду' : 'Запрос Сергею';
+  $('c-eye').textContent = consult ? 'Консультация' : rent ? 'Запрос на аренду' : 'Запрос Сергею';
   const L = S.fav.map(byId).filter(Boolean);
-  $('c-title').textContent = trigger==='object' ? `Запрос по ${obj.name}` : trigger==='compare' ? `Запрос по ${L.length} ${plural(L.length,'комплексу','комплексам','комплексам')}` : trigger==='manual' ? 'Подбор вручную' : 'Запрос по всей подборке';
-  $('c-lead').textContent = trigger==='manual' ? 'Сергей посмотрит варианты, которых нет в каталоге, и напишет, что нашёл.' : rent ? 'Сергей проверит, что свободно на ваши даты, и пришлёт условия.' : 'Сергей пришлёт актуальные цены, свободные квартиры и планировки.';
-  const perks = rent ? ['Ставка на ваши даты и срок','Депозит и что входит в стоимость','Свободные варианты прямо сейчас'] : ['Планировки и актуальное наличие','Стоимость нужной вам планировки','График платежей'];
+  $('c-title').textContent = consult ? 'Консультация с Сергеем' : trigger==='object' ? `Запрос по ${obj.name}` : trigger==='compare' ? `Запрос по ${L.length} ${plural(L.length,'комплексу','комплексам','комплексам')}` : trigger==='manual' ? 'Подбор вручную' : 'Запрос по всей подборке';
+  $('c-lead').textContent = consult ? 'Напишите или оставьте номер — Сергей свяжется и договорится о времени. Можно по переписке, звонку или видеосвязи.' : trigger==='manual' ? 'Сергей посмотрит варианты, которых нет в каталоге, и напишет, что нашёл.' : rent ? 'Сергей проверит, что свободно на ваши даты, и пришлёт условия.' : 'Сергей пришлёт актуальные цены, свободные квартиры и планировки.';
+  const perks = consult ? ['Расскажет про районы Пхукета и Паттайи','Подскажет, что можно купить или снять в вашем бюджете','Объяснит, как проходят сделка и оплата'] : rent ? ['Ставка на ваши даты и срок','Депозит и что входит в стоимость','Свободные варианты прямо сейчас'] : ['Планировки и актуальное наличие','Стоимость нужной вам планировки','График платежей'];
   $('c-perks').innerHTML = perks.map(t=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="#F4E1A7" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>${t}</li>`).join('');
   $('c-legal').innerHTML = `Номер получит Сергей Коновалов, Royal Property, и использует его только для ответа на этот запрос.${CFG.policy_url?` <a href="${esc(CFG.policy_url)}" target="_blank" rel="noopener">Условия обработки данных</a>`:''}`;
   setWhen(S.when); go('s-contact');
@@ -933,10 +936,11 @@ $('btn-phone').onclick = ()=>{
   openChat(v==='WhatsApp'?'wa':'tg', `${requestText()} Мой номер: ${phoneVal()}. ${how}`); done(v==='WhatsApp'?'WhatsApp':'Telegram');
 };
 function done(ch){
+  $('btn-again').textContent = S.trigger==='consult' ? 'На главный экран' : 'Вернуться к подборке';
   $('done-p').textContent = `Мы открыли чат с Сергеем в ${ch} и подготовили сообщение. Нажмите «Отправить» — без этого запрос не уйдёт. Сергей отвечает сам, ежедневно с 9:00 до 20:00 по Таиланду, в этом же чате.`;
   go('s-done'); haptic('heavy');
 }
-$('btn-again').onclick = ()=>{ S.mode==='entry' ? showEntry(S.entry) : showResults(); };
+$('btn-again').onclick = ()=>{ if (S.trigger==='consult') return go('s-hero'); S.mode==='entry' ? showEntry(S.entry) : showResults(); };
 
 /* ================= НАВИГАЦИЯ ================= */
 function go(id){
@@ -959,12 +963,13 @@ function back(){
     if (S.mode==='entry') return go('s-hero');
     S.step = steps().length-1; go('s-quiz'); renderStep();
   }
-  else if (curS==='s-contact'||curS==='s-done') S.mode==='entry' ? showEntry(S.entry) : showResults();
+  else if (curS==='s-contact'||curS==='s-done') S.trigger==='consult' ? go('s-hero') : S.mode==='entry' ? showEntry(S.entry) : showResults();
 }
 $('qback').onclick = back; $('rback').onclick = back; $('cback').onclick = back;
 if (tg) tg.BackButton.onClick(back);
 function startQuiz(){ haptic('medium'); S.mode='quiz'; S.entry=null; S.edit=false; S.step=0; S.view={}; go('s-quiz'); renderStep(); }
 $('bar-btn').onclick = startQuiz;
+$('btn-consult').onclick = ()=>{ haptic('medium'); toContact('consult'); };
 $('btn-resume').onclick = ()=>{ S.mode='quiz'; showResults(); };
 
 /* ================= СТАРТ ================= */
