@@ -203,6 +203,13 @@ select.field option{color:#000}
 .pre .wide{grid-column:1/-1}
 .reasons{display:flex;flex-wrap:wrap;gap:8px}
 .reasons button{padding:10px 12px;border-radius:99px;border:1px solid #D9DBD5;background:#fff;font-size:13.5px;font-weight:600;min-height:42px}
+.lots{display:flex;flex-direction:column;margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lots>div{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;font-size:13px;border-top:1px solid var(--line)}
+.lots>div:first-child{border-top:0}
+.lots span{color:var(--text)}.lots b{white-space:nowrap}
+.lots .mine{background:#FBF6E4}
+.lots .over{color:var(--muted)}.lots .over span,.lots .over b{color:var(--muted);font-weight:500}
+.lots .morel{font-size:12px;color:var(--muted);justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -353,7 +360,9 @@ const PRE = {
 const isRent = () => S.mode==='entry' ? !!(S.entry && !S.entry.usd && S.entry.rent_thb) : S.a.goal==='rent';
 const cur = () => S.a.cur || (isRent() ? 'THB' : 'USD');
 const maxUSD = () => S.a.max==null ? Infinity : toUSD(S.a.max, cur());
-const priceUSD = p => isRent() ? p.rent_thb/CFG.thb_per_usd : p.usd;
+const lotsFor = p => { if (!p.lots) return null; const w = wantBeds(); if (!w) return p.lots; const L = p.lots.filter(l=>l.b!=null && w.includes(l.b)); return L.length ? L : null; };
+const priceTHB = p => { const L = p.lots && (lotsFor(p) || p.lots); return L ? Math.min(...L.map(l=>l.thb)) : (p.thb || Math.round(p.usd*CFG.thb_per_usd/1000)*1000); };
+const priceUSD = p => isRent() ? p.rent_thb/CFG.thb_per_usd : (p.lots ? priceTHB(p)/CFG.thb_per_usd : p.usd);
 
 /* ================= АНКЕТА ================= */
 const GOALS = {life:'Для жизни', invest:'Под сдачу', both:'Жить и сдавать', resale:'Перепродажа', rent:'Снять'};
@@ -472,39 +481,49 @@ function next(){
 }
 
 /* ================= СРОКИ ================= */
+const QEND = (q,y) => new Date(y, q*3, 0, 23, 59);
+const addM = m => { const d = new Date(NOW); d.setMonth(d.getMonth()+m); return d; };
 function status(p){
+  const d = p.done, ok = CFG.keys_confirmed.includes(p.id);
+  if (d){
+    if (d.ready || ok) return {k:'ready', t: d.ready ? 'Готов, можно заезжать' : 'Дом сдан, ключи выдают'};
+    if (d.m) return {k:'order', t:`Строится под заказ: ${d.mt}`, min:addM(d.m), max:addM(d.m)};
+    const e = QEND(d.q,d.y), qt = `${d.q} квартал ${d.y}`;
+    if (e <= NOW) return {k:'check', t:`Сдача заявлена на ${qt}, выдачу ключей уточняем`};
+    return {k:'build', t:`Сдача: ${qt}`+(p.dnote?` (${p.dnote})`:''), min:e, max:e};
+  }
   if (p.year===0) return {k:'ready', t:'Готов, можно заезжать'};
-  if (p.year && (p.year<=CFG.ready_until_year || CFG.keys_confirmed.includes(p.id))) return {k:'ready', t:`Дом сдан в ${p.year} году, можно заезжать`};
-  if (p.year && p.year<=Y) return {k:'check', y:p.year, t:`Сдача заявлена на ${p.year} год, выдачу ключей уточняем`};
-  if (p.year) return {k:'build', y:p.year, t:`Сдача в ${p.year} году, квартал уточняем`};
+  if (p.year && (p.year<=CFG.ready_until_year || ok)) return {k:'ready', t:`Дом сдан в ${p.year} году, можно заезжать`};
+  if (p.year && p.year<=Y) return {k:'check', t:`Сдача заявлена на ${p.year} год, выдачу ключей уточняем`};
+  if (p.year) return {k:'build', t:`Сдача в ${p.year} году, квартал уточняем`, min:new Date(p.year,0,1), max:new Date(p.year,11,31)};
   return {k:'unknown', t:'Срок сдачи уточняем'};
 }
-// → null, если по срокам подходит; иначе текст, чем отличается
+// → null, если по срокам подходит; 'x' — не показывать вовсе; иначе текст, чем отличается
 function timeGap(p){
   const a = S.a, s = status(p);
   if (a.goal==='rent') return null;
   if (a.goal==='resale'){
-    if (s.k==='ready') return 'x';                       // готовое под перепродажу со стройки не показываем
-    if (s.k==='unknown') return 'Срок сдачи уточняем';
-    const left = s.y - Y;
-    if (a.stage==='early' && left<2) return `Сдача уже в ${s.y} году — это не старт продаж`;
-    if (a.stage==='mid' && left>=2) return `До сдачи ещё ${left} ${plural(left,'год','года','лет')}`;
+    if (s.k==='ready') return 'x';
+    if (s.k==='unknown') return s.t;
+    const left = s.k==='check' ? 0 : (s.min - NOW)/31557600000;
+    if (a.stage==='early' && left<1.75) return `${s.t} — это уже не старт продаж`;
+    if (a.stage==='mid' && left>=1.75) return `${s.t} — до сдачи ещё около ${Math.round(left)} ${plural(Math.round(left),'года','лет','лет')}`;
     return null;
   }
   const r = a.ready;
   if (!r || r==='any') return null;
   if (r==='y3'){
     if (s.k==='ready') return 'x';
-    if (s.k==='unknown') return 'Срок сдачи уточняем';
-    return s.y - Y > 3 ? `Сдача в ${s.y} году — ждать дольше 3 лет` : null;
+    if (s.k==='unknown') return s.t;
+    return s.min && s.min > addM(36) ? `${s.t} — ждать дольше 3 лет` : null;
   }
   if (s.k==='ready') return null;
-  if (r==='now') return s.k==='check' ? `Сдача заявлена на ${s.y} год, но выдачу ключей ещё не подтвердили` : s.k==='build' ? `Дом строится, сдача в ${s.y} году` : 'Срок сдачи уточняем';
-  if (s.k==='unknown') return 'Срок сдачи уточняем';
-  const h = new Date(NOW); h.setMonth(h.getMonth() + (r==='h6'?6:12));
-  if (s.y < h.getFullYear()) return null;
-  if (s.y === h.getFullYear()) return h.getMonth()>=9 ? null : `Сдача в ${s.y} году, квартал уточняем — может быть позже, чем через полгода`;
-  return `Сдача в ${s.y} году — это позже, чем вы планируете`;
+  if (r==='now' || s.k==='unknown') return s.t;
+  if (s.k==='check') return null;
+  const h = addM(r==='h6'?6:12);
+  if (s.max <= h) return null;
+  if (s.min <= h) return `${s.t} — может быть позже, чем вы планируете`;
+  return `${s.t} — позже, чем вы планируете`;
 }
 
 /* ================= ПОДБОР ================= */
@@ -548,7 +567,7 @@ function match(city){
       else near.inst.push(p);
     }
   }
-  rank(exact); near.budget.sort((x,y)=>priceUSD(x)-priceUSD(y)); near.time.sort((x,y)=>(x.year||9999)-(y.year||9999)); rank(near.inst);
+  rank(exact); near.budget.sort((x,y)=>priceUSD(x)-priceUSD(y)); near.time.sort((x,y)=>((status(x).min||0)-(status(y).min||0))); rank(near.inst);
   // самый доступный вариант с теми же параметрами, если в бюджете ничего нет
   let cheapest = null;
   if (!exact.length){ const c = pool.filter(p=>{ const g=gaps(p); return !g.time && !g.inst; }).sort((x,y)=>priceUSD(x)-priceUSD(y))[0]; if (c) cheapest = c; }
@@ -563,15 +582,25 @@ function mixCities(list){ // оба курорта: чередуем, чтобы
 /* ================= КАРТОЧКИ ================= */
 function bedsTxt(p){ const b=p.beds||[]; if(!b.length) return 'уточняем'; return b.map(x=>x===0?'студия':x).join(', ') + (b.some(x=>x>0)?' сп.':''); }
 function seaTxt(p){ if(!p.sea) return 'уточняем'; return p.sea<1000 ? p.sea+' м' : (p.sea/1000).toFixed(1).replace('.0','').replace('.',',')+' км'; }
+function myLot(p){ const L = p.lots && (lotsFor(p) || p.lots); return L ? L.slice().sort((a,b)=>a.thb-b.thb)[0] : null; }
 function priceHTML(p){
   const c = cur(), u = priceUSD(p), second = c==='THB' ? 'USD' : c;
   if (isRent()) return `<div class="price">от ${fmt(p.rent_thb)} ฿ / мес</div><div class="alt">≈ ${money(u,second)} в месяц · ставка ориентировочная</div>`;
-  const thb = p.thb || Math.round(p.usd*CFG.thb_per_usd/1000)*1000;
-  return `<div class="price">от ${fmt(thb)} ฿</div><div class="alt">≈ ${money(u,second)}</div>`;
+  const l = myLot(p);
+  return `<div class="price">от ${fmt(priceTHB(p))} ฿</div><div class="alt">≈ ${money(u,second)}${l?` · ${esc(l.l)}${l.a?', '+esc(l.a):''}`:''}</div>`;
+}
+function lotsHTML(p, all){
+  if (!p.lots || isRent()) return '';
+  const mine = lotsFor(p), mx = maxUSD()*CFG.thb_per_usd;
+  let L = (all || !mine ? p.lots : mine).slice().sort((a,b)=>a.thb-b.thb);
+  if (all && mine) L = mine.slice().sort((a,b)=>a.thb-b.thb).concat(L.filter(l=>!mine.includes(l)));
+  const cut = all ? L : L.slice(0,4);
+  return `<div class="lots">${cut.map(l=>`<div class="${mine&&mine.includes(l)&&wantBeds()?'mine':''} ${l.thb>mx*1.0005?'over':''}"><span>${esc(l.l)}${l.a?' · '+esc(l.a):''}</span><b>от ${fmt(l.thb)} ฿</b></div>`).join('')}${cut.length<L.length?`<div class="morel">и ещё ${L.length-cut.length} ${plural(L.length-cut.length,'планировка','планировки','планировок')} — в «Подробнее»</div>`:''}</div>`;
 }
 function imgHTML(p){ return p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">` : ''; }
 function bedNote(p){
   const w = wantBeds(), b = p.beds||[]; if (!w || !b.length) return '';
+  if (p.lots) return lotsFor(p) ? '' : 'Точной цены для такого числа спален в прайсе нет — её уточнит Сергей. Ниже все планировки комплекса.';
   const min = Math.min(...b), mine = b.filter(x=>w.includes(x));
   if (mine.length && Math.min(...mine) > min) return `Цена «от» — за самую маленькую планировку в комплексе. Стоимость ${S.a.beds==='3'?'квартиры с 3 спальнями':'нужной вам планировки'} уточнит Сергей.`;
   return '';
@@ -596,7 +625,9 @@ function cardHTML(p, opts){
         <div><span>${rent?'Статус дома':'Срок сдачи'}</span>${s.t}</div>
         <div><span>До моря</span>${seaTxt(p)}</div>
       </div>
+      ${lotsHTML(p)}
       ${opts.gap ? gapHTML(p) : ''}
+      ${p.note?`<div class="note">${esc(p.note)}</div>`:''}
       ${!rent&&p.installment?'<div class="perk" style="margin-top:8px">Есть рассрочка от застройщика</div>':''}
       ${note?`<div class="note">${note}</div>`:''}
       ${rent?'<div class="note">Депозит, минимальный срок и что входит в ставку Сергей уточнит под ваши даты.</div>':''}
@@ -653,7 +684,7 @@ function showResults(){
   $('res-chips').innerHTML = chipList().map(([k,t])=>`<button data-k="${k}">${esc(t)}</button>`).join('');
   $('res-chips').querySelectorAll('button').forEach(b=>b.onclick=()=>editStep(b.dataset.k));
   $('res-title').textContent = n ? `${n===1?'Подходит':'Подходят'} ${n} ${word(n)}` : 'Точных совпадений нет';
-  $('res-sub').textContent = n ? (rent ? 'Все — в аренду, в вашем бюджете и с нужным числом спален.' : 'Каждый проходит по курорту, бюджету, спальням и срокам. Цена «от» — минимальная в комплексе.')
+  $('res-sub').textContent = n ? (rent ? 'Все — в аренду, в вашем бюджете и с нужным числом спален.' : 'Каждый проходит по курорту, бюджету, спальням и срокам. Цена — «от» за планировку с нужным числом спален.')
     : 'По всем условиям сразу ничего не нашлось. Ниже — что можно изменить.';
   $('res-sub').style.display = '';
 
@@ -767,13 +798,15 @@ function openSheet(p){
      <div><span>${rent?'Аренда':'Оплата'}</span><b>${rent?'От месяца, ставка зависит от дат и срока':(p.installment?'Есть рассрочка':'Рассрочку уточняем')}</b></div>
      ${p.grr&&!rent?`<div style="grid-column:1/-1"><span>Гарантированный доход</span><b style="color:var(--forest)">${String(p.grr).replace('.',',')}% годовых от застройщика</b></div>`:''}
    </div>
+   ${p.own&&!rent?`<p class="note" style="margin:0 0 10px">Оформление: ${esc(p.own)}${p.units?` · в проекте ${esc(p.units)} ${p.villa?'домов':'квартир'}`:''}</p>`:''}
+   ${p.lots&&!rent?`<h3 style="font-size:16px;margin:4px 0 2px">Планировки и цены</h3>${lotsHTML(p,1)}`:''}
    ${note?`<p class="note" style="margin:0 0 12px">${note}</p>`:''}
    ${rent?'<p class="note" style="margin:0 0 12px">Пока даты неизвестны, ставка ориентировочная. Депозит, минимальный срок и что включено Сергей уточнит под ваши даты.</p>':''}
    <div class="flist">${(p.features||[]).map(f=>`<span>${esc(f)}</span>`).join('')}</div>
    <div class="acts">${entryActs(p)}
      <button class="btn outline sm" id="s-fav">${on?'✓ В сравнении — убрать':'+ Добавить в сравнение'}</button>
-     ${p.url?`<button class="linkbtn" id="s-url">Все фото и описание на сайте →</button>`:''}</div>
-   <p class="legal">${rent?'Ставка «от» — с сайта агентства.':'Цена «от» — с сайта агентства, это минимальная цена в комплексе.'} Метраж, актуальную стоимость и наличие уточнит Сергей.</p></div>`;
+     ${p.url?`<button class="linkbtn" id="s-url">${p.lots?'Подробная презентация: планировки, фото, график платежей':'Все фото и описание на сайте'} →</button>`:''}</div>
+   <p class="legal">${rent?'Ставка «от» — с сайта агентства.':(p.lots?'Цены «от» по планировкам — из презентации проекта, без учёта скидок.':'Цена «от» — с сайта агентства, это минимальная цена в комплексе.')} Актуальную стоимость и наличие уточнит Сергей.</p></div>`;
   $('sheet-bg').style.display='block'; requestAnimationFrame(()=>$('sheet').classList.add('on'));
   $('sx').onclick = closeSheet; bindActs($('sheet'), p);
   $('s-fav').onclick = ()=>{ toggleFav(p.id); closeSheet(); };
@@ -791,14 +824,15 @@ function openCompare(){
     <button class="x" id="sx" aria-label="Закрыть" style="position:absolute"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h3 style="font-size:21px;margin:0 50px 12px 0">Сравнение</h3>
     <div class="cscroll"><table class="ctable"><thead><tr><td></td>${L.map(p=>`<td>${esc(p.name)}</td>`).join('')}</tr></thead><tbody>
-      ${row(rent?'Ставка от':'Цена от', p=> rent ? (p.rent_thb?fmt(p.rent_thb)+' ฿/мес':'не сдаётся') : (p.usd?fmt(p.thb||Math.round(p.usd*CFG.thb_per_usd/1000)*1000)+' ฿<br><span style="color:var(--muted)">≈ '+money(p.usd,second)+'</span>':'уточняем'))}
+      ${row(rent?'Ставка от':'Цена от', p=> rent ? (p.rent_thb?fmt(p.rent_thb)+' ฿/мес':'не сдаётся') : (p.usd?fmt(priceTHB(p))+' ฿<br><span style="color:var(--muted)">≈ '+money(priceUSD(p),second)+'</span>':'уточняем'))}
+      ${rent?'':row('Планировка', p=>{ const l=myLot(p); return l ? esc(l.l)+(l.a?'<br><span style="color:var(--muted)">'+esc(l.a)+'</span>':'') : 'уточняем'; })}
       ${row('Курорт', p=>CITY[p.city]+', '+esc(p.district||''))}
       ${row('Спальни', bedsTxt)}
       ${row('Сдача', p=>status(p).t)}
       ${row('До моря', seaTxt)}
       ${rent?'':row('Рассрочка', p=>p.installment?'есть':'уточняем')}
     </tbody></table></div>
-    <p class="note">Цена «от» — минимальная в комплексе. Стоимость нужной планировки, метраж и первый взнос Сергей пришлёт по всем отмеченным сразу.</p>
+    <p class="note">Цена — «от» за указанную планировку. Актуальное наличие, первый взнос и график платежей Сергей пришлёт по всем отмеченным сразу.</p>
     <div class="acts" style="margin-top:14px"><button class="btn gold" id="cmp-req">Запросить ${rent?'ставки':'наличие и график платежей'} по ${L.length>1?'всем':'нему'}</button>
       <div class="acts2"><button class="btn outline sm" id="cmp-share">Поделиться</button><button class="btn outline sm" id="cmp-clear">Очистить</button></div></div></div>`;
   $('sheet-bg').style.display='block'; requestAnimationFrame(()=>$('sheet').classList.add('on'));
