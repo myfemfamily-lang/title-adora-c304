@@ -327,7 +327,7 @@ select.field option{color:#000}
 const CFG = {
   manager_tg: 'royalproperty_phuket',
   manager_wa: '66809308888',
-  bot: 'iuhiuhiuhiuhiuhiuhbot', app: 'property',      // для ссылок «поделиться»
+  bot: 'konovalov_phuket_bot', app: '',              // для ссылок «поделиться»; app — короткое имя мини-аппа из /newapp, пусто = главный мини-апп бота
   photo: 'https://royal-property.pro/upload/resize_cache/iblock/a60/800_800_0/xensypmkj93rd03wc7ir98cvwlt4003i.webp',
   hero: 'https://royal-property.pro/upload/resize_cache/iblock/7ee/1920_1080_0/6iqxmtf0ln5vd1w1mdppotgei53uihls.webp',
   thb_per_usd: 33.864, rub_per_usd: 82.51,
@@ -842,7 +842,7 @@ function bindActs(root, p){
 }
 function share(list){
   const param = list.length>1 ? 'c_'+list.map(p=>p.id).join('__') : 'o_'+list[0].id;
-  const url = `https://t.me/${CFG.bot}/${CFG.app}?startapp=${param}`;
+  const url = `https://t.me/${CFG.bot}${CFG.app?'/'+CFG.app:''}?startapp=${param}`;
   const text = list.length>1 ? 'Посмотри, сравниваю: '+list.map(p=>p.name).join(' и ') : 'Посмотри: '+list[0].name;
   const u = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
   tg ? tg.openTelegramLink(u) : window.open(u,'_blank');
