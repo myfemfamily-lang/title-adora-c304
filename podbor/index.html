@@ -1024,7 +1024,17 @@ $('hero-bg').style.backgroundImage = `url('${CFG.hero}')`;
 load();
 track('open', {entry: startParam});
 if (S.a.goal && steps().every(answered)) $('btn-resume').hidden = false;
-if (/^o_/.test(startParam)){ const p = byId(startParam.slice(2)); if (p) showEntry(p); }
+if (new URLSearchParams(location.search).get('callme')){   // кнопка «Жду сообщения от Сергея» под напоминанием
+  S.trigger = 'callme';
+  sendLead({what:'нажал «Жду сообщения от Сергея» под напоминанием', channel:'написать в Telegram'}).then(ok=>{
+    document.querySelector('#s-done h2').textContent = ok ? 'Передали Сергею' : 'Не получилось отправить';
+    $('done-p').textContent = ok ? 'Он напишет вам в Telegram, ежедневно с 9:00 до 20:00 по Таиланду.' : 'Напишите Сергею напрямую — кнопка ниже откроет чат.';
+    $('btn-again').textContent = ok ? 'Перейти к подбору' : 'Написать Сергею';
+    $('btn-again').onclick = ()=>{ if (!ok) return openChat('tg', 'Здравствуйте, Сергей! Свяжитесь со мной, пожалуйста.'); S.trigger=''; (S.a.goal && steps().every(answered)) ? showResults() : go('s-hero'); };
+    go('s-done');
+  });
+}
+else if (/^o_/.test(startParam)){ const p = byId(startParam.slice(2)); if (p) showEntry(p); }
 else if (/^c_/.test(startParam)){ const ids = startParam.slice(2).split('__').filter(byId); if (ids.length){ S.fav = ids.slice(0,4); if (S.a.goal && steps().every(answered)) showResults(); else showEntry(byId(ids[0])); openCompare(); } }
 </script>
 </body>
