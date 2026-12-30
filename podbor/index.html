@@ -469,9 +469,10 @@ function renderStep(){
   if (st.type==='money') return renderMoney(st, head);
   $('qbody').innerHTML = head + `<div class="opts">${st.opts.map(o=>`<button class="opt ${S.a[st.k]===o.v?'sel':''}" data-v="${esc(o.v)}"><b>${o.t}</b>${o.s?`<small>${o.s}</small>`:''}</button>`).join('')}</div>`;
   $('qbody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if (S._busy) return; S._busy = 1;          // двойное нажатие не должно перескакивать через вопрос
     setAnswer(st.k, b.dataset.v);
     $('qbody').querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b)); haptic();
-    setTimeout(next, 200);
+    setTimeout(()=>{ S._busy = 0; next(); }, 200);
   });
 }
 function renderMoney(st, head){
@@ -488,7 +489,7 @@ function renderMoney(st, head){
     <button class="btn gold" id="mnext">Дальше</button></div>`;
   const key = up ? 'up' : 'max';
   if (!up) $('mcur').querySelectorAll('button').forEach(b=>b.onclick=()=>{ if (a.cur!==b.dataset.c){ a.cur=b.dataset.c; delete a.max; delete a.up; save(); renderStep(); } });
-  $('mpre').querySelectorAll('button').forEach(b=>b.onclick=()=>{ setAnswer(key, b.dataset.v===''?null:+b.dataset.v); haptic(); setTimeout(next,160); });
+  $('mpre').querySelectorAll('button').forEach(b=>b.onclick=()=>{ if (S._busy) return; S._busy = 1; setAnswer(key, b.dataset.v===''?null:+b.dataset.v); haptic(); setTimeout(()=>{ S._busy = 0; next(); },160); });
   const inp = $('mown');
   inp.oninput = ()=>{ const d=inp.value.replace(/\D/g,'').slice(0,12); inp.value = d ? fmt(+d) : ''; };
   $('mnext').onclick = ()=>{
@@ -504,7 +505,10 @@ function next(){
     if (i<0){ S.edit=false; return showResults(); }
     S.step = i; renderStep(); return window.scrollTo(0,0);
   }
-  if (S.step < L.length-1){ S.step++; renderStep(); window.scrollTo(0,0); } else showResults();
+  if (S.step < L.length-1){ S.step++; renderStep(); return window.scrollTo(0,0); }
+  const miss = L.findIndex(st=>!answered(st));      // подборку показываем только после ответа на все вопросы
+  if (miss>=0){ S.step = miss; renderStep(); return window.scrollTo(0,0); }
+  showResults();
 }
 
 /* ================= СРОКИ ================= */
