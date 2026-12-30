@@ -221,6 +221,26 @@ select.field option{color:#000}
 .gapviz i.g{background:linear-gradient(90deg,#D5A915,#F4E1A7)}
 #res-near{display:flex;flex-direction:column;gap:12px}
 #res-near:empty{display:none}
+
+/* ===== Кнопки: заметные и «дорогие» ===== */
+.btn{position:relative;overflow:hidden;border-radius:10px;letter-spacing:.01em;transition:transform .12s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.975)}
+.btn.gold{background:linear-gradient(180deg,#FBEFC4 0%,#F0D88E 55%,#E3C36A 100%);border:1px solid #D9B95C;color:#16201B;font-weight:800;box-shadow:0 1px 0 rgba(255,255,255,.75) inset,0 -1px 0 rgba(140,105,10,.18) inset,0 8px 20px -6px rgba(201,160,40,.6),0 2px 4px rgba(120,90,10,.16)}
+.btn.gold:not(.sm):not([disabled]):after{content:"→";font-weight:700;font-size:17px;line-height:1;transition:transform .2s ease}
+.btn.gold:not([disabled]):before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:42%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);animation:btnshine 4.8s ease-in-out infinite;pointer-events:none}
+@keyframes btnshine{0%,68%{left:-60%}100%{left:130%}}
+.btn.gold:active{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 3px 8px -4px rgba(201,160,40,.6)}
+.btn[hidden]{display:none}
+.btn.outline{border:1.5px solid var(--forest);color:var(--forest);background:#fff;font-weight:700;box-shadow:0 2px 0 rgba(23,33,29,.07),0 6px 14px -8px rgba(23,33,29,.28)}
+.btn.outline:active{background:var(--forest);color:#fff;border-color:var(--forest);box-shadow:none}
+.btn.outline-light{border:1.5px solid rgba(244,225,167,.7);color:#fff;background:rgba(255,255,255,.07);box-shadow:0 0 0 1px rgba(0,0,0,.12) inset}
+.btn.outline-light:active{background:var(--gold);color:#16201B;border-color:var(--gold)}
+.btn.ink{box-shadow:0 8px 18px -8px rgba(23,33,29,.6)}
+.btn[disabled]{box-shadow:none;transform:none}
+.btn[disabled]:before,.btn[disabled]:after{display:none}
+.cbtns{gap:10px}
+@media (hover:hover){.btn.gold:not([disabled]):hover{box-shadow:0 1px 0 rgba(255,255,255,.75) inset,0 12px 26px -6px rgba(201,160,40,.75),0 2px 4px rgba(120,90,10,.16)}.btn.gold:hover:after{transform:translateX(3px)}.btn.outline:hover{background:var(--forest);color:#fff}}
+@media (prefers-reduced-motion:reduce){.btn.gold:before{animation:none;display:none}.btn{transition:none}}
 </style>
 </head>
 <body>
