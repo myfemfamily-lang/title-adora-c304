@@ -337,7 +337,8 @@ const CFG = {
   // Год НЕ сдвигается сам 1 января: объект попадает в готовые, когда отдел продаж подтвердил выдачу ключей.
   ready_until_year: 2025,
   keys_confirmed: [],            // id комплексов со сдачей в 2026+, где ключи уже выдают: ['the-title-vivi', ...]
-  policy_url: ''                 // ссылка на условия обработки данных
+  policy_url: '',                // ссылка на условия обработки данных
+  api: ''                        // адрес сервера бота, например https://xxx.apps.bot-hosting.cloud — без него заявки уходят только через чат с Сергеем
 };
 const TW = window.Telegram && Telegram.WebApp;
 const tg = TW && TW.initData ? TW : null;
@@ -355,6 +356,19 @@ const fmt = n => n==null ? '' : Math.round(n).toLocaleString('ru-RU').replace(/,
 function haptic(t){ try{ tg && tg.HapticFeedback.impactOccurred(t||'light') }catch(e){} }
 function toast(t){ const el=$('toast'); el.textContent=t; el.style.display='block'; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display='none',2400); }
 function plural(n,a,b,c){ n=Math.abs(n)%100; const m=n%10; if(n>10&&n<20) return c; if(m>1&&m<5) return b; if(m===1) return a; return c; }
+const API = () => !!(tg && CFG.api);
+function post(path, body){
+  return fetch(CFG.api.replace(/\/$/,'')+path, {method:'POST', keepalive:true, headers:{'Content-Type':'text/plain'},
+    body: JSON.stringify(Object.assign({initData: tg.initData, src: startParam}, body))});
+}
+function track(event, data, extra){ if (!API()) return; try{ post('/api/event', Object.assign({event, data: data||{}}, extra||{})).catch(()=>{}); }catch(e){} }
+async function sendLead(extra){
+  if (!API()) return false;
+  try{
+    const r = await post('/api/lead', Object.assign({trigger:S.trigger, answers:answerPairs(), viewed:(S.results||[]).slice(0,8).map(p=>p.name)}, extra||{}));
+    return r.ok && (await r.json()).ok === true;
+  }catch(e){ return false; }
+}
 function save(){ try{ localStorage.setItem('podbor', JSON.stringify({a:S.a, fav:S.fav})); }catch(e){} }
 function load(){ try{ const d=JSON.parse(localStorage.getItem('podbor')||'null'); if(d){ S.a=d.a||{}; S.fav=(d.fav||[]).filter(id=>byId(id)); } }catch(e){} }
 const byId = id => CATALOG.find(p=>p.id===id);
@@ -442,6 +456,7 @@ function setAnswer(k, v){
   if (k==='pay' && v!=='inst') delete a.up;
   if (k==='type' && v==='villa' && a.beds==='0') delete a.beds;
   a[k] = v; S.view = {}; save();
+  track('answer', {answers: answerPairs()});
 }
 const answered = st => st.k==='max' ? ('max' in S.a) : st.k==='up' ? ('up' in S.a) : S.a[st.k]!=null;
 function renderStep(){
@@ -677,6 +692,22 @@ function chipList(){
   if (a.rterm) out.push(['rterm', a.rterm]);
   return out.filter(x=>x[1]);
 }
+function answerPairs(){
+  const a = S.a, c = cur(), P = [];
+  const add = (l, v) => { if (v) P.push([l, v]); };
+  add('Цель', GOALS[a.goal]); add('Курорт', CITY[a.city]); add('Формат', ({apt:'Квартира', villa:'Вилла', any:'Не важно'})[a.type]);
+  add('Оплата', ({full:'Сразу всю сумму', inst:'В рассрочку', any:'Пока не знает'})[a.pay]);
+  if ('max' in a) add('Бюджет', a.max==null ? 'Без ограничения' : 'до '+fmt(a.max)+' '+SIGN[c]+(a.goal==='rent'?' в месяц':''));
+  if (a.up!=null) add('Первый взнос', fmt(a.up)+' '+SIGN[c]);
+  add('Спальни', BEDS[a.beds]);
+  add('Срок', ({now:'Сразу, только готовое', h6:'В течение полугода', y1:'В течение года', y3:'Готов ждать 1–3 года', any:'Не важно'})[a.ready]);
+  add('Сам приезжает', a.months); add('Этап стройки', ({early:'На старте', mid:'Ближе к сдаче', any:'Не важно'})[a.stage]); add('Продать', a.sell);
+  add('Заезд', a.rwhen); add('Срок аренды', a.rterm);
+  if (S.mode==='entry' && S.entry) add('Открыл по ссылке', S.entry.name);
+  const L = steps(), i = L.findIndex(st=>!answered(st));
+  add('Остановился на вопросе', i<0 ? '' : L[i].l);
+  return P;
+}
 function editStep(k){
   const i = steps().findIndex(st=>st.k===k); if (i<0) return;
   S.edit = k!=='goal'; S.step = i; go('s-quiz'); renderStep();
@@ -770,8 +801,9 @@ function showResults(){
     + (!n ? '' : `<div class="sec" style="margin-top:16px"><h3 style="font-size:16px">Не нашли то, что искали?</h3><p>Нажмите — и Сергей продолжит с этого места.</p>
       <div class="reasons">${['Далеко от пляжа','Дорого','Долго ждать сдачи','Не тот район','Хочу другую планировку','Другое'].map(r=>`<button data-r="${r}">${r}</button>`).join('')}</div></div>`);
   if ($('btn-all')) $('btn-all').onclick = ()=>toContact('all');
-  $('res-more').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>openChat('tg', `${summary()} Посмотрел(а) подборку, не подошло: ${b.dataset.r.toLowerCase()}. Подскажите, что можно посмотреть ещё?`));
+  $('res-more').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ S.trigger='reason'; sendLead({what:'не подошло: '+b.dataset.r.toLowerCase(), channel:'пишет сам в Telegram'}); openChat('tg', `${summary()} Посмотрел(а) подборку, не подошло: ${b.dataset.r.toLowerCase()}. Подскажите, что можно посмотреть ещё?`); });
   S.results = exact; S.viewed = shown.map(p=>p.name);
+  if (S._tr !== JSON.stringify(S.a)){ S._tr = JSON.stringify(S.a); track('results', {answers: answerPairs(), n, top: exact.slice(0,8).map(p=>p.name)}); }
   go('s-res');
 }
 
@@ -804,6 +836,7 @@ function bindActs(root, p){
   root.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
     const k = b.dataset.act;
     if (k==='share') return share([p]);
+    S.trigger='object'; sendLead({what:({avail:'уточнить наличие и цену', visit:'договориться о просмотре', video:'показ по видеосвязи', ask:'задать вопрос'})[k], objects:[p.name], channel:'пишет сам в Telegram'});
     openChat('tg', `Здравствуйте, Сергей! ${T[k]}`);
   });
 }
@@ -909,14 +942,16 @@ function toContact(trigger, obj){
   const perks = consult ? ['Расскажет про районы Пхукета и Паттайи','Подскажет, что можно купить или снять в вашем бюджете','Объяснит, как проходят сделка и оплата'] : rent ? ['Ставка на ваши даты и срок','Депозит и что входит в стоимость','Свободные варианты прямо сейчас'] : ['Планировки и актуальное наличие','Стоимость нужной вам планировки','График платежей'];
   $('c-perks').innerHTML = perks.map(t=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="#F4E1A7" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>${t}</li>`).join('');
   $('c-legal').innerHTML = `Номер получит Сергей Коновалов, Royal Property, и использует его только для ответа на этот запрос.${CFG.policy_url?` <a href="${esc(CFG.policy_url)}" target="_blank" rel="noopener">Условия обработки данных</a>`:''}`;
-  setWhen(S.when); go('s-contact');
+  setWhen(S.when); go('s-contact'); track('contact_open', {trigger});
 }
 function openChat(ch, text){
   const u = ch==='wa' ? `https://wa.me/${CFG.manager_wa}?text=${encodeURIComponent(text)}` : `https://t.me/${CFG.manager_tg}?text=${encodeURIComponent(text)}`;
   if (tg) ch==='wa' ? tg.openLink(u) : tg.openTelegramLink(u); else window.open(u,'_blank');
 }
-$('btn-tg').onclick = ()=>{ openChat('tg', requestText()); done('Telegram'); };
-$('btn-wa').onclick = ()=>{ openChat('wa', requestText()); done('WhatsApp'); };
+const leadWhat = () => ({consult:'консультация', manual:'подобрать вручную', compare:'условия по сравнению', object:'цены и наличие по объекту', all:'цены и наличие по подборке'})[S.trigger] || '';
+const leadObjs = () => S.trigger==='object' && contactObj ? [contactObj.name] : S.trigger==='compare' ? S.fav.map(byId).filter(Boolean).map(p=>p.name) : [];
+$('btn-tg').onclick = ()=>{ sendLead({what:leadWhat(), objects:leadObjs(), channel:'пишет сам в Telegram'}); openChat('tg', requestText()); done('Telegram'); };
+$('btn-wa').onclick = ()=>{ sendLead({what:leadWhat(), objects:leadObjs(), channel:'пишет сам в WhatsApp'}); openChat('wa', requestText()); done('WhatsApp'); };
 function setWhen(v){
   S.when = v;
   $('when').querySelectorAll('button').forEach(x=>x.classList.toggle('sel', x.dataset.v===v));
@@ -930,14 +965,21 @@ const phoneVal = () => $('phone').value.replace(/[^\d+]/g,'');
 const phoneOK = () => /^\+\d{10,15}$/.test(phoneVal());
 $('phone').oninput = ()=>{ const el=$('phone'); let v=el.value.replace(/[^\d+\s()-]/g,''); v=v.replace(/(?!^)\+/g,''); el.value=v; $('btn-phone').disabled=!phoneOK(); if(phoneOK()){ el.classList.remove('bad'); $('phone-e').textContent=''; } };
 $('phone').onblur = ()=>{ const bad = !phoneOK(); $('phone').classList.toggle('bad', bad && !!$('phone').value); $('phone-e').textContent = bad && $('phone').value ? 'Введите номер с кодом страны: +7 900 000-00-00' : ''; };
-$('btn-phone').onclick = ()=>{
+$('btn-phone').onclick = async ()=>{
   if (!phoneOK()){ $('phone').onblur(); $('phone').focus(); return; }
-  const v = S.when, how = v==='Звонок' ? `Перезвоните мне, пожалуйста: ${$('ctime').value.toLowerCase()} (мой часовой пояс ${Intl.DateTimeFormat().resolvedOptions().timeZone}).` : `Напишите мне в ${v}.`;
+  const v = S.when, tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const channel = v==='Звонок' ? `звонок, ${$('ctime').value.toLowerCase()} (пояс ${tz})` : `написать в ${v}`;
+  $('btn-phone').disabled = true;
+  const ok = await sendLead({what:leadWhat(), objects:leadObjs(), phone:phoneVal(), channel});
+  $('btn-phone').disabled = false;
+  if (ok) return done(null);                 // заявка ушла на сервер — открывать чат не нужно
+  const how = v==='Звонок' ? `Перезвоните мне, пожалуйста: ${$('ctime').value.toLowerCase()} (мой часовой пояс ${tz}).` : `Напишите мне в ${v}.`;
   openChat(v==='WhatsApp'?'wa':'tg', `${requestText()} Мой номер: ${phoneVal()}. ${how}`); done(v==='WhatsApp'?'WhatsApp':'Telegram');
 };
 function done(ch){
   $('btn-again').textContent = S.trigger==='consult' ? 'На главный экран' : 'Вернуться к подборке';
-  $('done-p').textContent = `Мы открыли чат с Сергеем в ${ch} и подготовили сообщение. Нажмите «Отправить» — без этого запрос не уйдёт. Сергей отвечает сам, ежедневно с 9:00 до 20:00 по Таиланду, в этом же чате.`;
+  document.querySelector('#s-done h2').textContent = ch ? 'Остался один шаг' : 'Заявка у Сергея';
+  $('done-p').textContent = !ch ? `Сергей получил ваш запрос и номер. Он свяжется с вами ${S.when==='Звонок'?'по телефону':'в '+S.when}, ежедневно с 9:00 до 20:00 по Таиланду.` : `Мы открыли чат с Сергеем в ${ch} и подготовили сообщение. Нажмите «Отправить» — без этого запрос не уйдёт. Сергей отвечает сам, ежедневно с 9:00 до 20:00 по Таиланду, в этом же чате.`;
   go('s-done'); haptic('heavy');
 }
 $('btn-again').onclick = ()=>{ if (S.trigger==='consult') return go('s-hero'); S.mode==='entry' ? showEntry(S.entry) : showResults(); };
@@ -967,7 +1009,11 @@ function back(){
 }
 $('qback').onclick = back; $('rback').onclick = back; $('cback').onclick = back;
 if (tg) tg.BackButton.onClick(back);
-function startQuiz(){ haptic('medium'); S.mode='quiz'; S.entry=null; S.edit=false; S.step=0; S.view={}; go('s-quiz'); renderStep(); }
+function askWrite(){
+  if (!API() || S._asked) return; S._asked = 1;
+  try{ const u = tg.initDataUnsafe.user || {}; if (u.allows_write_to_pm) return; tg.requestWriteAccess && tg.requestWriteAccess(ok=>{ if (ok) track('write_ok', {}, {canWrite:1}); }); }catch(e){}
+}
+function startQuiz(){ askWrite(); haptic('medium'); S.mode='quiz'; S.entry=null; S.edit=false; S.step=0; S.view={}; go('s-quiz'); renderStep(); }
 $('bar-btn').onclick = startQuiz;
 $('btn-consult').onclick = ()=>{ haptic('medium'); toContact('consult'); };
 $('btn-resume').onclick = ()=>{ S.mode='quiz'; showResults(); };
@@ -976,6 +1022,7 @@ $('btn-resume').onclick = ()=>{ S.mode='quiz'; showResults(); };
 $('hero-bg').style.backgroundImage = `url('${CFG.hero}')`;
 { const av = new Image(); av.onload=()=>{ $('avatar').innerHTML=''; $('avatar').appendChild(av); }; av.src = CFG.photo; }
 load();
+track('open', {entry: startParam});
 if (S.a.goal && steps().every(answered)) $('btn-resume').hidden = false;
 if (/^o_/.test(startParam)){ const p = byId(startParam.slice(2)); if (p) showEntry(p); }
 else if (/^c_/.test(startParam)){ const ids = startParam.slice(2).split('__').filter(byId); if (ids.length){ S.fav = ids.slice(0,4); if (S.a.goal && steps().every(answered)) showResults(); else showEntry(byId(ids[0])); openCompare(); } }
